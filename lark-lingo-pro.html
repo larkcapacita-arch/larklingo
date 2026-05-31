@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lark Lingo Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0e17;--s1:#1a1927;--s2:#232236;--red:#ff6b6b;--yel:#ffd93d;--grn:#6bcb77;--blu:#4d96ff;--pur:#c77dff;--tx:#fffffe;--mu:#a7a9be;--br:#2e2d45;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.02)1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02)1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+/* HEADER */
+header{position:relative;z-index:10;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--br);background:rgba(15,14,23,.96);backdrop-filter:blur(12px);}
+.logo{font-family:'Fredoka One',cursive;font-size:24px;display:flex;align-items:center;gap:8px;}
+.logo span{color:var(--yel)}.logo em{color:var(--red);font-style:normal;}
+.logo-badge{background:var(--grn);color:#0f0e17;font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;font-family:'Nunito',sans-serif;}
+.hright{display:flex;align-items:center;gap:10px;}
+.gpill{display:flex;align-items:center;gap:7px;background:var(--s2);border:1px solid var(--br);border-radius:50px;padding:5px 14px;}
+.gpill label{font-size:11px;color:var(--mu);font-weight:800;}
+.gpill select{background:transparent;border:none;color:var(--tx);font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer;outline:none;}
+.gpill select option{background:#232236;}
+.xppill{background:linear-gradient(135deg,var(--yel),#ffaa00);color:#0f0e17;font-weight:800;padding:7px 14px;border-radius:50px;font-size:13px;}
+/* HERO */
+.hero{position:relative;z-index:1;text-align:center;padding:48px 32px 28px;}
+.hero h1{font-family:'Fredoka One',cursive;font-size:clamp(30px,5vw,64px);line-height:1.1;margin-bottom:10px;}
+.hero h1 .g{background:linear-gradient(90deg,var(--red),var(--yel),var(--grn));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero p{color:var(--mu);font-size:16px;max-width:520px;margin:0 auto 20px;font-weight:600;line-height:1.6;}
+.gbadge{display:inline-flex;align-items:center;gap:7px;background:var(--s2);border:1px solid var(--blu);color:var(--blu);padding:7px 16px;border-radius:50px;font-weight:800;font-size:13px;}
+/* FILTERS */
+.frow{position:relative;z-index:1;display:flex;gap:7px;padding:0 32px 18px;flex-wrap:wrap;}
+.chip{padding:6px 14px;border:1px solid var(--br);border-radius:50px;background:var(--s2);color:var(--mu);font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;cursor:pointer;transition:all .2s;}
+.chip:hover,.chip.on{border-color:var(--blu);color:var(--blu);background:rgba(77,150,255,.08);}
+/* SECTION */
+.slbl{position:relative;z-index:1;padding:0 32px;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.slbl h2{font-family:'Fredoka One',cursive;font-size:19px;color:var(--mu);}
+.slbl .ln{flex:1;height:1px;background:var(--br);}
+/* GAME GRID */
+.ggrid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;padding:0 32px 56px;max-width:1400px;margin:0 auto;}
+.card{background:var(--s1);border:1px solid var(--br);border-radius:14px;padding:22px;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:14px 14px 0 0;}
+.cr::before{background:var(--red)}.cy::before{background:var(--yel)}.cg::before{background:var(--grn)}.cb::before{background:var(--blu)}.cp::before{background:var(--pur)}
+.card:hover{transform:translateY(-4px);}
+.cr:hover{border-color:var(--red);box-shadow:0 12px 32px rgba(255,107,107,.2);}
+.cy:hover{border-color:var(--yel);box-shadow:0 12px 32px rgba(255,217,61,.2);}
+.cg:hover{border-color:var(--grn);box-shadow:0 12px 32px rgba(107,203,119,.2);}
+.cb:hover{border-color:var(--blu);box-shadow:0 12px 32px rgba(77,150,255,.2);}
+.cp:hover{border-color:var(--pur);box-shadow:0 12px 32px rgba(199,125,255,.2);}
+.ctop{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;}
+.cicon{font-size:32px;line-height:1;}
+.ctags{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;}
+.tag{font-size:10px;font-weight:800;padding:2px 7px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;}
+.tv{background:rgba(77,150,255,.15);color:var(--blu)}.tc{background:rgba(255,107,107,.15);color:var(--red)}
+.tl{background:rgba(199,125,255,.15);color:var(--pur)}.ts{background:rgba(107,203,119,.15);color:var(--grn)}
+.ctitle{font-family:'Fredoka One',cursive;font-size:19px;margin-bottom:6px;}
+.cdesc{font-size:12px;color:var(--mu);line-height:1.5;margin-bottom:16px;font-weight:600;}
+.cfoot{display:flex;align-items:center;justify-content:space-between;}
+.ldots{display:flex;align-items:center;gap:3px;}
+.ldots span{font-size:11px;color:var(--mu);font-weight:700;margin-right:4px;}
+.ldot{width:7px;height:7px;border-radius:50%;background:var(--br);}
+.ldot.on{background:var(--yel);}
+.pbtn{font-size:12px;font-weight:800;padding:6px 14px;border-radius:50px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;transition:transform .15s;}
+.pbtn:hover{transform:scale(1.05);}
+.cr .pbtn{background:var(--red);color:#fff}.cy .pbtn{background:var(--yel);color:#0f0e17}
+.cg .pbtn{background:var(--grn);color:#0f0e17}.cb .pbtn{background:var(--blu);color:#fff}.cp .pbtn{background:var(--pur);color:#fff}
+/* MODAL */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .3s;}
+.ov.on{opacity:1;pointer-events:all;}
+.modal{background:var(--s1);border:1px solid var(--br);border-radius:20px;width:100%;max-width:700px;max-height:93vh;overflow-y:auto;transform:scale(.95) translateY(16px);transition:transform .3s;}
+.ov.on .modal{transform:scale(1) translateY(0);}
+.mhead{padding:20px 22px 0;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--s1);padding-bottom:12px;border-bottom:1px solid var(--br);z-index:1;}
+.mtb{display:flex;align-items:center;gap:10px;}
+.micon{font-size:28px}.mtitle{font-family:'Fredoka One',cursive;font-size:21px;}
+.msub{font-size:11px;color:var(--mu);font-weight:700;}
+.xbtn{width:32px;height:32px;background:var(--s2);border:1px solid var(--br);border-radius:50%;color:var(--mu);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;}
+.xbtn:hover{background:var(--red);color:#fff;border-color:var(--red);}
+.mbody{padding:20px 22px 24px;}
+/* LEVEL TABS inside game */
+.ltabs{display:flex;gap:4px;background:var(--s2);border-radius:10px;padding:3px;margin-bottom:16px;}
+.ltab{flex:1;padding:8px 4px;border:none;background:transparent;color:var(--mu);font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;border-radius:8px;cursor:pointer;transition:all .2s;text-align:center;}
+.ltab.on{background:var(--blu);color:#fff;}
+.ltab.done{background:rgba(107,203,119,.15);color:var(--grn);}
+/* GAME UI ELEMENTS */
+.pb-lbl{font-size:12px;color:var(--mu);font-weight:700;margin-bottom:3px;}
+.pb{background:var(--s2);border-radius:50px;height:6px;overflow:hidden;margin-bottom:14px;}
+.pbf{height:100%;background:linear-gradient(90deg,var(--blu),var(--pur));border-radius:50px;transition:width .5s ease;}
+/* level journey */
+.ljbar{background:var(--s2);border:1px solid var(--br);border-radius:50px;padding:7px 13px;margin-bottom:14px;}
+.ljlbl{font-size:9px;color:var(--mu);font-weight:800;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
+.ljdots{display:flex;align-items:center;}
+.ljdot{border-radius:50%;background:var(--br);transition:all .3s;flex-shrink:0;}
+.ljdot.done{background:var(--grn)}.ljdot.cur{background:var(--blu);box-shadow:0 0 7px var(--blu);}
+.ljline{flex:1;height:2px;background:var(--br);}
+.ljfooter{display:flex;justify-content:space-between;margin-top:4px;}
+.ljfooter span{font-size:9px;color:var(--mu);font-weight:700;}
+/* CHOICES */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;}
+.choice{padding:12px 13px;border:2px solid var(--br);border-radius:10px;background:var(--s2);color:var(--tx);font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s;text-align:left;line-height:1.4;}
+.choice:hover{border-color:var(--blu);}
+.choice.ck{border-color:var(--grn);background:rgba(107,203,119,.1);color:var(--grn);pointer-events:none;}
+.choice.cw{border-color:var(--red);background:rgba(255,107,107,.1);color:var(--red);pointer-events:none;}
+/* RESULT */
+.res{padding:12px 16px;border-radius:9px;margin:12px 0;font-weight:700;font-size:13px;display:none;align-items:center;gap:7px;line-height:1.4;}
+.res.on{display:flex;}
+.res.ok{background:rgba(107,203,119,.1);border:1px solid var(--grn);color:var(--grn);}
+.res.bad{background:rgba(255,107,107,.1);border:1px solid var(--red);color:var(--red);}
+.res.info{background:rgba(77,150,255,.1);border:1px solid var(--blu);color:var(--blu);}
+/* BUTTONS */
+.btn{font-family:'Nunito',sans-serif;font-weight:800;padding:10px 22px;border-radius:50px;border:none;cursor:pointer;font-size:13px;transition:transform .15s;display:inline-flex;align-items:center;gap:6px;}
+.btn:hover{transform:scale(1.04)}.btn:active{transform:scale(.97)}
+.bp{background:var(--blu);color:#fff}.bs{background:var(--grn);color:#0f0e17}
+.bw{background:var(--yel);color:#0f0e17}.bd{background:var(--red);color:#fff}.bg{background:var(--s2);color:var(--mu);border:1px solid var(--br);}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0;}
+/* CLUE BOX */
+.cluebox{background:rgba(255,217,61,.08);border:1px solid rgba(255,217,61,.3);border-radius:9px;padding:11px 15px;margin:12px 0;font-size:12px;color:var(--yel);font-weight:700;display:none;}
+.cluebox.on{display:block;}
+/* WORD BOXES */
+.aboxes{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0;}
+.abox{width:46px;height:46px;border:2px solid var(--br);border-radius:8px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--yel);text-transform:uppercase;cursor:pointer;transition:all .15s;user-select:none;}
+.abox:hover{border-color:var(--yel);transform:scale(1.06);}
+.abox.f{border-color:var(--grn);color:var(--grn);}
+.abox.d{opacity:.3;pointer-events:none;}
+/* PYRAMID */
+.pyrarea{display:flex;flex-direction:column;align-items:center;gap:0;margin:12px 0 18px;}
+.prowwrap{display:flex;flex-direction:column;align-items:center;gap:3px;margin-bottom:7px;}
+.prow{display:flex;gap:4px;}
+.pcell{width:40px;height:40px;border:2px solid var(--br);border-radius:7px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:var(--tx);text-transform:uppercase;transition:all .2s;}
+.pcell.gv{background:var(--blu);border-color:var(--blu);color:#fff;box-shadow:0 0 9px rgba(77,150,255,.3);}
+.pcell.ok{background:var(--grn);border-color:var(--grn);color:#0f0e17;animation:pop .3s ease;}
+.pcell.ht{border-style:dashed;}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.rclue{font-size:11px;font-weight:700;text-align:center;}
+/* INPUT */
+.ginput{background:var(--s2);border:2px solid var(--br);border-radius:10px;color:var(--tx);font-family:'Space Mono',monospace;font-size:16px;font-weight:700;padding:10px 16px;outline:none;width:100%;max-width:300px;text-transform:uppercase;transition:border-color .2s;text-align:center;display:block;margin:10px auto;}
+.ginput:focus{border-color:var(--blu);}
+.ginput::placeholder{color:var(--mu);font-size:12px;text-transform:none;letter-spacing:0;font-family:'Nunito',sans-serif;}
+/* LATERAL */
+.situ{background:var(--s2);border:1px solid var(--br);border-left:4px solid var(--pur);border-radius:9px;padding:16px;margin:12px 0;font-size:13px;line-height:1.7;font-weight:600;}
+.qlog{max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;margin:8px 0;}
+.qe{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:6px 10px;background:var(--s2);border-radius:6px;gap:7px;}
+.qt{flex:1;color:var(--mu);font-weight:600;}
+.qb{font-size:10px;font-weight:800;padding:2px 7px;border-radius:9px;flex-shrink:0;}
+.qb.y{background:rgba(107,203,119,.2);color:var(--grn)}.qb.n{background:rgba(255,107,107,.2);color:var(--red)}.qb.i{background:rgba(167,169,190,.2);color:var(--mu);}
+/* WORD BRIDGE */
+.wchain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px 0;}
+.cword{background:var(--s2);border:2px solid var(--br);border-radius:8px;padding:8px 14px;font-family:'Space Mono',monospace;font-weight:700;font-size:13px;text-transform:uppercase;}
+.cword.s{border-color:var(--blu);color:var(--blu)}.cword.e{border-color:var(--red);color:var(--red)}
+.wopts{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:12px 0;}
+.wopt{padding:8px 16px;border:2px solid var(--br);border-radius:50px;background:var(--s2);color:var(--tx);font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;cursor:pointer;transition:all .2s;text-transform:uppercase;}
+.wopt:hover{border-color:var(--grn);color:var(--grn);transform:translateY(-2px);}
+.wopt.sel{border-color:var(--blu);color:var(--blu);background:rgba(77,150,255,.1);}
+/* CROSSWORD */
+.cw-grid{display:inline-grid;gap:2px;margin:12px auto;background:var(--br);border:2px solid var(--br);border-radius:4px;overflow:hidden;}
+.cw-cell{width:36px;height:36px;background:var(--s2);border:none;display:flex;align-items:center;justify-content:center;position:relative;font-family:'Space Mono',monospace;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--tx);}
+.cw-cell.blk{background:#000;}
+.cw-cell input{width:100%;height:100%;background:transparent;border:none;outline:none;text-align:center;font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:var(--tx);text-transform:uppercase;cursor:pointer;}
+.cw-cell input:focus{background:rgba(77,150,255,.15);}
+.cw-cell.ok input{color:var(--grn);}
+.cw-cell.bad input{color:var(--red);}
+.cw-cell.act input{background:rgba(77,150,255,.2);}
+.cw-num{position:absolute;top:1px;left:2px;font-size:8px;color:var(--mu);font-weight:700;font-family:'Nunito',sans-serif;line-height:1;}
+.cw-clues{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+.cw-dir h4{font-family:'Fredoka One',cursive;font-size:14px;margin-bottom:7px;color:var(--yel);}
+.cw-clue-item{font-size:12px;color:var(--mu);font-weight:600;margin-bottom:4px;cursor:pointer;padding:3px 5px;border-radius:5px;transition:background .15s;}
+.cw-clue-item:hover,.cw-clue-item.hi{background:rgba(77,150,255,.12);color:var(--blu);}
+.cw-clue-item strong{color:var(--tx);font-weight:800;}
+.cw-wrapper{text-align:center;overflow-x:auto;}
+/* LEVEL COMPLETE */
+.lvc{text-align:center;padding:24px 14px;}
+.lvc-icon{font-size:56px;margin-bottom:12px;animation:bounce .6s ease;}
+@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
+.lvc-title{font-family:'Fredoka One',cursive;font-size:30px;color:var(--yel);margin-bottom:5px;}
+.lvc-xp{font-size:17px;color:var(--grn);font-weight:800;margin-bottom:8px;}
+.lvc-msg{font-size:13px;color:var(--mu);font-weight:700;margin-bottom:20px;line-height:1.5;}
+.nl-box{background:linear-gradient(135deg,rgba(77,150,255,.1),rgba(199,125,255,.1));border:1px solid var(--blu);border-radius:13px;padding:18px;margin-bottom:16px;}
+.nl-lbl{font-size:10px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.nl-name{font-family:'Fredoka One',cursive;font-size:20px;color:var(--blu);margin-bottom:5px;}
+.nl-desc{font-size:12px;color:var(--mu);font-weight:600;margin-bottom:12px;}
+.nl-btn{display:inline-flex;align-items:center;gap:7px;background:var(--blu);color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;padding:11px 24px;border-radius:50px;border:none;cursor:pointer;transition:transform .2s;}
+.nl-btn:hover{transform:scale(1.04);}
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px;}
+.stat{background:var(--s2);border:1px solid var(--br);border-radius:9px;padding:12px;text-align:center;}
+.stat-val{font-family:'Fredoka One',cursive;font-size:26px;}
+.stat-lbl{font-size:10px;color:var(--mu);font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-top:2px;}
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--s2)}::-webkit-scrollbar-thumb{background:var(--br);border-radius:3px}
+@media(max-width:600px){header{padding:10px 14px}.ggrid{padding:0 14px 40px;grid-template-columns:1fr}.frow{padding:0 14px 14px}.hero{padding:36px 16px 20px}.slbl{padding:0 14px}.mbody{padding:14px 16px}.mhead{padding:16px 16px 0}.choices{grid-template-columns:1fr}.cw-clues{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span>Lark</span><em>Lingo</em><div class="logo-badge">Pro</div></div>
+  <div class="hright">
+    <div class="gpill">
+      <label>GRADE</label>
+      <select id="gradeSelect" onchange="updateGrade()">
+        <option value="K">K</option><option value="1">1</option><option value="2">2</option>
+        <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+        <option value="6">6</option><option value="7">7</option><option value="8">8</option>
+        <option value="9">9</option><option value="10">10</option><option value="11">11</option>
+        <option value="12" selected>12</option>
+      </select>
+    </div>
+    <div class="xppill">⭐ <span id="xpVal">0</span> XP</div>
+  </div>
+</header>
+
+<div class="hero">
+  <h1><div>Think Deeper.</div><div class="g">Speak Smarter.</div></h1>
+  <p>Vocabulary, critical thinking, lateral puzzles & crosswords — K to Grade 12, five levels each.</p>
+  <div class="gbadge" id="gradeBadge">📚 Grade 12 — Expert</div>
+</div>
+
+<div class="frow">
+  <button class="chip on" onclick="filt('all',this)">All Games</button>
+  <button class="chip" onclick="filt('vocabulary',this)">📖 Vocabulary</button>
+  <button class="chip" onclick="filt('critical',this)">🧠 Critical Thinking</button>
+  <button class="chip" onclick="filt('lateral',this)">🌀 Lateral</button>
+  <button class="chip" onclick="filt('spelling',this)">✏️ Spelling</button>
+  <button class="chip" onclick="filt('crossword',this)">🔲 Crossword</button>
+</div>
+<div class="slbl"><h2>Choose Your Challenge</h2><div class="ln"></div></div>
+<div class="ggrid" id="gamesGrid"></div>
+
+<div class="ov" id="ov" onclick="closeMod(event)">
+  <div class="modal" id="modal">
+    <div class="mhead">
+      <div class="mtb">
+        <div class="micon" id="micon">🎮</div>
+        <div><div class="mtitle" id="mtitle">Game</div><div class="msub" id="msub">Grade · Level</div></div>
+      </div>
+      <button class="xbtn" onclick="closeMod2()">✕</button>
+    </div>
+    <div class="mbody" id="mbody"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+// CORE UTILITIES
+// ══════════════════════════════════════════════════
+const $ = id => document.getElementById(id);
+const rnd = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { const b=[...a]; for(let i=b.length-1;i>0;i--){const j=0|Math.random()*(i+1);[b[i],b[j]]=[b[j],b[i]];} return b; };
+const pick = (a,n) => shuffle(a).slice(0,n);
+let XP=0, CG='12', CF='all';
+// Per-game used-question tracking to prevent repetition
+const USED = {};
+function getUsed(key){ if(!USED[key])USED[key]=new Set(); return USED[key]; }
+function freshPick(pool, key, n){
+  const u=getUsed(key);
+  let avail=pool.filter((_,i)=>!u.has(i));
+  if(avail.length<n){ u.clear(); avail=[...pool]; }
+  const chosen=pick(avail,Math.min(n,avail.length));
+  chosen.forEach(q=>{ const i=pool.indexOf(q); if(i>=0)u.add(i); });
+  return chosen;
+}
+
+const GRADES=['K','1','2','3','4','5','6','7','8','9','10','11','12'];
+const GL={K:1,'1':1,'2':1,'3':2,'4':2,'5':2,'6':3,'7':3,'8':3,'9':4,'10':4,'11':4,'12':5};
+const GLBL={K:'Kindergarten',1:'Grade 1',2:'Grade 2',3:'Grade 3',4:'Grade 4',5:'Grade 5',6:'Grade 6',7:'Grade 7',8:'Grade 8',9:'Grade 9',10:'Grade 10',11:'Grade 11',12:'Grade 12'};
+const DL=['','Starter','Explorer','Challenger','Advanced','Expert'];
+const LVLNAMES=['Starter','Explorer','Challenger','Advanced','Expert'];
+
+function gd(g){return GL[g]||3;}
+function nextGrade(g){const i=GRADES.indexOf(String(g));return i>=0&&i<GRADES.length-1?GRADES[i+1]:null;}
+function addXP(n){XP+=n;$('xpVal').textContent=XP;}
+
+// ══════════════════════════════════════════════════
+// SHARED UI BUILDERS
+// ══════════════════════════════════════════════════
+function pbHtml(done,total,label){
+  return `<div class="pb-lbl">${label||'Progress'}: ${done}/${total}</div><div class="pb"><div class="pbf" style="width:${Math.round(done/total*100)}%"></div></div>`;
+}
+function ljHtml(){
+  const ci=GRADES.indexOf(String(CG));
+  const dots=GRADES.map((g,i)=>{
+    const d=i<ci,c=i===ci;
+    const col=d?'var(--grn)':c?'var(--blu)':'var(--br)';
+    const sz=c?'11px':'7px';
+    return `<div class="ljdot ${d?'done':c?'cur':''}" style="width:${sz};height:${sz};background:${col}"></div>`;
+  }).join('<div class="ljline"></div>');
+  return `<div class="ljbar"><div class="ljlbl">🗺️ Level Journey — ${GLBL[CG]||'Grade '+CG}</div><div class="ljdots">${dots}</div><div class="ljfooter"><span>K</span><span style="color:var(--blu)">${ci+1}/13</span><span>12</span></div></div>`;
+}
+function levelTabsHtml(current,completedSet,gameId){
+  return `<div class="ltabs">${LVLNAMES.map((n,i)=>`<button class="ltab ${i===current?'on':completedSet.has(i)?'done':''}" onclick="switchLevel('${gameId}',${i})">${i===current?'▶ ':completedSet.has(i)?'✓ ':''}${n}</button>`).join('')}</div>`;
+}
+function statsHtml(correct,total,streak){
+  const pct=total?Math.round(correct/total*100):0;
+  return `<div class="stats-grid">
+    <div class="stat"><div class="stat-val" style="color:var(--grn)">${correct}/${total}</div><div class="stat-lbl">Correct</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--yel)">${pct}%</div><div class="stat-lbl">Accuracy</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--pur)">🔥${streak}</div><div class="stat-lbl">Best Streak</div></div>
+  </div>`;
+}
+function levelCompleteHtml(gameName, earnedXP, lvl, nextFn, replayFn){
+  const ng=nextGrade(CG);
+  const maxLvl=4;
+  const nextLvl=lvl<maxLvl?lvl+1:null;
+  let nextBlock='';
+  if(nextLvl!==null){
+    nextBlock=`<div class="nl-box">
+      <div class="nl-lbl">⬆️ Next Challenge</div>
+      <div class="nl-name">${LVLNAMES[nextLvl]} Level</div>
+      <div class="nl-desc">Step up to harder ${gameName} challenges within Grade ${CG}.</div>
+      <button class="nl-btn" onclick="${nextFn}(${nextLvl})">Play ${LVLNAMES[nextLvl]} →</button>
+    </div>`;
+  } else if(ng){
+    nextBlock=`<div class="nl-box">
+      <div class="nl-lbl">🚀 Ready for the next grade?</div>
+      <div class="nl-name">Grade ${ng} — ${DL[gd(ng)]}</div>
+      <div class="nl-desc">You've mastered all 5 levels of ${gameName} for Grade ${CG}!</div>
+      <button class="nl-btn" onclick="advGrade('${ng}','${gameName}')">Advance to Grade ${ng} →</button>
+    </div>`;
+  } else {
+    nextBlock=`<div class="nl-box"><div class="nl-name">🎓 Ultimate Master!</div><div class="nl-desc">You've reached the peak of all levels. Extraordinary!</div></div>`;
+  }
+  return `<div class="lvc">
+    <div class="lvc-icon">🏆</div>
+    <div class="lvc-title">Level ${LVLNAMES[lvl]} Complete!</div>
+    <div class="lvc-xp">+${earnedXP} XP Earned!</div>
+    <div class="lvc-msg">Excellent work on <strong>${gameName}</strong> — ${LVLNAMES[lvl]} level.</div>
+    ${nextBlock}
+    <div class="row"><button class="btn bg" onclick="${replayFn}(${lvl})">🔄 Replay This Level</button></div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════
+// WORD DATA — 5 levels (0-4), rich pools per level
+// ══════════════════════════════════════════════════
+
+// VOCABULARY: 5 tiers, 30+ words each
+const VOCAB = {
+  0:[ // Starter
+    {w:'BIG',d:'Very large in size',c:['Very large in size','Very small and tiny','Moving very fast','Making loud noise'],a:0},
+    {w:'RUN',d:'Move quickly on foot',c:['To sleep deeply','To eat a meal','To move quickly on foot','To shout loudly'],a:2},
+    {w:'HOT',d:'Having a high temperature',c:['Very cold and icy','Having a high temperature','Very heavy','Very bright'],a:1},
+    {w:'WET',d:'Covered with liquid',c:['Covered with liquid','Completely dry','Very warm','Very loud'],a:0},
+    {w:'FAST',d:'Moving quickly',c:['Moving slowly','Very heavy','Moving quickly','Very tall'],a:2},
+    {w:'HAPPY',d:'Feeling joy or pleasure',c:['Feeling sad','Feeling joy or pleasure','Feeling angry','Feeling sick'],a:1},
+    {w:'COLD',d:'Having a low temperature',c:['Very warm','Very bright','Having a low temperature','Very loud'],a:2},
+    {w:'SOFT',d:'Not hard; easy to press',c:['Very hard and stiff','Not hard; easy to press','Very loud','Very fast'],a:1},
+    {w:'LOUD',d:'Making a lot of noise',c:['Very quiet','Very soft','Making a lot of noise','Very small'],a:2},
+    {w:'KIND',d:'Being friendly and generous',c:['Very mean and cruel','Being friendly and generous','Very shy','Very lazy'],a:1},
+    {w:'JUMP',d:'To spring off the ground',c:['To swim in water','To spring off the ground','To fall asleep','To eat food'],a:1},
+    {w:'TALL',d:'Greater than average height',c:['Very short','Greater than average height','Very wide','Very dark'],a:1},
+    {w:'DARK',d:'Having little or no light',c:['Very bright and lit','Having little or no light','Very loud','Very hot'],a:1},
+    {w:'WILD',d:'Living in nature, uncontrolled',c:['Very tame and gentle','Living in nature, uncontrolled','Very clean','Very soft'],a:1},
+    {w:'CLEAN',d:'Free from dirt or mess',c:['Very messy and dirty','Free from dirt or mess','Very old','Very noisy'],a:1},
+    {w:'BRAVE',d:'Showing courage despite fear',c:['Very afraid','Showing courage despite fear','Very unkind','Very lazy'],a:1},
+    {w:'SLOW',d:'Moving at a low speed',c:['Moving very fast','Very loud','Moving at a low speed','Very sharp'],a:2},
+    {w:'FULL',d:'Containing as much as possible',c:['Containing as much as possible','Completely empty','Very small','Very light'],a:0},
+    {w:'NEAR',d:'A short distance away',c:['Very far away','A short distance away','Very high up','Very deep'],a:1},
+    {w:'SHARP',d:'Having a fine cutting edge',c:['Very dull and blunt','Very soft','Having a fine cutting edge','Very slow'],a:2},
+    {w:'SICK',d:'Suffering from illness',c:['Feeling very well','Very happy','Suffering from illness','Very strong'],a:2},
+    {w:'OPEN',d:'Not closed or shut',c:['Tightly closed','Not closed or shut','Very heavy','Very fast'],a:1},
+    {w:'LIGHT',d:'Not heavy; brightness',c:['Very heavy','Not heavy; brightness','Very dark','Very loud'],a:1},
+    {w:'STILL',d:'Not moving; calm and quiet',c:['Moving quickly','Very noisy','Not moving; calm and quiet','Very hot'],a:2},
+    {w:'PLAIN',d:'Simple and not fancy',c:['Very fancy and decorated','Simple and not fancy','Very colorful','Very loud'],a:1},
+    {w:'TINY',d:'Very small in size',c:['Very large','Very small in size','Very heavy','Very bright'],a:1},
+    {w:'FUNNY',d:'Causing laughter',c:['Causing laughter','Making people cry','Very boring','Very painful'],a:0},
+    {w:'WIDE',d:'Having large distance across',c:['Very narrow and thin','Having large distance across','Very tall','Very dark'],a:1},
+    {w:'NEAT',d:'Tidy and in order',c:['Very messy','Tidy and in order','Very noisy','Very far away'],a:1},
+    {w:'PROUD',d:'Feeling deep pleasure in achievements',c:['Feeling ashamed','Feeling sad','Feeling deep pleasure in achievements','Feeling scared'],a:2},
+  ],
+  1:[ // Explorer
+    {w:'ANCIENT',d:'Very old, from long ago',c:['Very modern and new','Very old, from long ago','Very large','Very colorful'],a:1},
+    {w:'CURIOUS',d:'Eager to learn or know',c:['Very tired','Eager to learn or know','Very angry','Moving slowly'],a:1},
+    {w:'FRAGILE',d:'Easily broken or damaged',c:['Very strong and tough','Easily broken or damaged','Very heavy','Very fast'],a:1},
+    {w:'MIGHTY',d:'Having great power or strength',c:['Having great power or strength','Very small and weak','Very slow','Very quiet'],a:0},
+    {w:'NOBLE',d:'Having high moral qualities',c:['Very selfish and cruel','Having high moral qualities','Very lazy','Very loud'],a:1},
+    {w:'PATIENT',d:'Able to wait calmly',c:['Very impatient','Able to wait calmly','Very noisy','Very forgetful'],a:1},
+    {w:'SCARCE',d:'In short supply',c:['Very plentiful','In short supply','Very colorful','Very loud'],a:1},
+    {w:'TIMID',d:'Lacking courage; shy',c:['Very brave and bold','Very strong','Lacking courage; shy','Very smart'],a:2},
+    {w:'UNIQUE',d:'Being the only one of its kind',c:['Very common and ordinary','Being the only one of its kind','Very heavy','Very bright'],a:1},
+    {w:'WEARY',d:'Feeling tired from effort',c:['Feeling full of energy','Very angry','Feeling tired from effort','Feeling happy'],a:2},
+    {w:'FIERCE',d:'Very strong and violent',c:['Very gentle and calm','Very lazy','Very strong and violent','Very quiet'],a:2},
+    {w:'HUMBLE',d:'Modest; not proud',c:['Very arrogant','Modest; not proud','Very loud','Very slow'],a:1},
+    {w:'INVENT',d:'To create something new',c:['To destroy','To copy','To create something new','To lose'],a:2},
+    {w:'LIVELY',d:'Full of energy and enthusiasm',c:['Very dull','Full of energy and enthusiasm','Very heavy','Very cold'],a:1},
+    {w:'NARROW',d:'Small in width',c:['Very wide and broad','Small in width','Very long','Very heavy'],a:1},
+    {w:'OCCUR',d:'To happen or take place',c:['To stop','To happen or take place','To grow slowly','To sleep'],a:1},
+    {w:'PRECIOUS',d:'Of great value',c:['Worthless and useless','Of great value','Very loud','Very dark'],a:1},
+    {w:'QUEST',d:'A long search for something',c:['A long search for something','A short rest','A type of food','A quick answer'],a:0},
+    {w:'RIVAL',d:'A person competing with another',c:['A close trusted friend','A person competing with another','A type of sport','A building'],a:1},
+    {w:'HARVEST',d:'To gather crops from fields',c:['To plant seeds','To gather crops','To water plants','To cut down trees'],a:1},
+    {w:'LEGEND',d:'A traditional story',c:['A modern news report','A scientific fact','A traditional story','A formula'],a:2},
+    {w:'VANISH',d:'To disappear suddenly',c:['To appear suddenly','To disappear suddenly','To grow quickly','To shout loudly'],a:1},
+    {w:'RADIANT',d:'Sending out light or happiness',c:['Dark and gloomy','Very cold','Sending out light','Very quiet'],a:2},
+    {w:'KNACK',d:'A special skill or talent',c:['A special skill or talent','A serious illness','A type of food','A large building'],a:0},
+    {w:'GLOOM',d:'Darkness and sadness',c:['Bright happiness','Darkness and sadness','Loud noise','Quick movement'],a:1},
+    {w:'MEND',d:'To repair something broken',c:['To break apart','To repair something broken','To throw away','To buy new'],a:1},
+    {w:'STURDY',d:'Strongly and solidly built',c:['Easily broken','Strongly and solidly built','Very light','Very flexible'],a:1},
+    {w:'CLEVER',d:'Quick to understand or learn',c:['Slow to learn','Very clumsy','Quick to understand or learn','Very forgetful'],a:2},
+    {w:'WONDER',d:'A feeling of amazement',c:['A feeling of boredom','A type of food','A feeling of amazement','A type of tool'],a:2},
+    {w:'SWIFT',d:'Happening quickly',c:['Very slow','Very heavy','Happening quickly','Very loud'],a:2},
+  ],
+  2:[ // Challenger
+    {w:'AMBIGUOUS',d:'Open to more than one interpretation',c:['Clearly understood','Open to more than one interpretation','Extremely dangerous','Perfectly symmetrical'],a:1},
+    {w:'TENACIOUS',d:'Persistent and determined',c:['Easily giving up','Persistent and determined','Moving slowly','Afraid of everything'],a:1},
+    {w:'ELOQUENT',d:'Fluent and persuasive in speech',c:['Speaking poorly','Very shy','Fluent and persuasive','Extremely loud'],a:2},
+    {w:'DILIGENT',d:'Showing careful steady effort',c:['Very lazy','Showing careful steady effort','Very clumsy','Very forgetful'],a:1},
+    {w:'CANDID',d:'Truthful and straightforward',c:['Deceitful and secretive','Truthful and straightforward','Very confused','Very clumsy'],a:1},
+    {w:'APATHY',d:'Lack of interest or enthusiasm',c:['Strong passionate interest','Lack of interest','Physical tiredness','Great anger'],a:1},
+    {w:'BENIGN',d:'Gentle; not harmful',c:['Extremely dangerous','Very powerful','Gentle; not harmful','Very loud'],a:2},
+    {w:'CONCISE',d:'Brief and to the point',c:['Very long and wordy','Extremely confusing','Brief and to the point','Very quiet'],a:2},
+    {w:'ENIGMA',d:'A mysterious or puzzling person or thing',c:['A simple easy problem','A mysterious puzzling thing','A physical object','A type of music'],a:1},
+    {w:'FERVENT',d:'Having strong passionate feeling',c:['Cold and unfeeling','Having strong passionate feeling','Very confused','Very slow'],a:1},
+    {w:'GULLIBLE',d:'Easily deceived or tricked',c:['Very suspicious','Easily deceived','Very clever','Very strong-willed'],a:1},
+    {w:'HAUGHTY',d:'Arrogantly superior in attitude',c:['Very humble','Extremely kind','Arrogantly superior','Very confused'],a:2},
+    {w:'INNATE',d:'Natural; existing from birth',c:['Learned through practice','Natural; from birth','Very unusual','Very difficult'],a:1},
+    {w:'JOVIAL',d:'Cheerful and friendly',c:['Very grumpy','Very quiet','Cheerful and friendly','Very serious'],a:2},
+    {w:'LAMENT',d:'To express grief or sorrow',c:['To celebrate joyfully','To express grief','To run fast','To build carefully'],a:1},
+    {w:'MUNDANE',d:'Ordinary and not special',c:['Extraordinary','Ordinary and not special','Very dangerous','Extremely colorful'],a:1},
+    {w:'OMINOUS',d:'Suggesting something bad will happen',c:['Suggesting great joy','Very safe','Suggesting something bad','Very boring'],a:2},
+    {w:'PLACID',d:'Calm and peaceful',c:['Calm and peaceful','Very agitated','Extremely colorful','Very noisy'],a:0},
+    {w:'SHREWD',d:'Having sharp practical judgment',c:['Very foolish','Having sharp judgment','Very slow','Very emotional'],a:1},
+    {w:'VAGUE',d:'Not clearly expressed',c:['Very clear and specific','Not clearly expressed','Very loud','Very strong'],a:1},
+    {w:'WARY',d:'Cautious about possible danger',c:['Completely fearless','Cautious about danger','Very careless','Very excited'],a:1},
+    {w:'ZEAL',d:'Great energy or enthusiasm',c:['Complete lack of interest','Great energy or enthusiasm','Extreme sadness','Great anger'],a:1},
+    {w:'ACUTE',d:'Present to an intense degree',c:['Mild and barely noticeable','Present to an intense degree','Very ordinary','Very slow'],a:1},
+    {w:'DEVOUT',d:'Deeply sincere',c:['Deeply sincere','Very reckless','Completely indifferent','Very angry'],a:0},
+    {w:'REVERE',d:'To regard with deep respect',c:['To deeply disrespect','To regard with deep respect','To ignore','To actively fear'],a:1},
+    {w:'TANGIBLE',d:'Clear enough to be touched or seen',c:['Abstract and intangible','Clear enough to be touched','Very confusing','Very far away'],a:1},
+    {w:'UPHEAVAL',d:'A great change causing disruption',c:['A period of stability','A great disruptive change','A very quiet period','A slow gradual change'],a:1},
+    {w:'QUIXOTIC',d:'Exceedingly idealistic; impractical',c:['Extremely practical','Exceedingly idealistic','Very pessimistic','Very quiet'],a:1},
+    {w:'LACONIC',d:'Using very few words',c:['Very long-winded','Using very few words','Very emotional','Very confused'],a:1},
+    {w:'QUERULOUS',d:'Complaining in a whining manner',c:['Very content','Extremely enthusiastic','Complaining in a whining manner','Very generous'],a:2},
+  ],
+  3:[ // Advanced
+    {w:'EPHEMERAL',d:'Lasting for a very short time',c:['Lasting forever','Lasting a very short time','Growing rapidly','Extremely difficult'],a:1},
+    {w:'SYCOPHANT',d:'A flatterer who seeks favor',c:['A brave hero','A flatterer who seeks favor','A researcher','An ancient artifact'],a:1},
+    {w:'PERFIDIOUS',d:'Guilty of betrayal; treacherous',c:['Deeply loyal','Guilty of betrayal','Very forgiving','Very gentle'],a:1},
+    {w:'RECALCITRANT',d:'Stubbornly uncooperative',c:['Very cooperative','Stubbornly uncooperative','Very enthusiastic','Extremely quiet'],a:1},
+    {w:'SANGUINE',d:'Optimistic in difficult times',c:['Pessimistic about outcomes','Optimistic in difficult times','Very angry','Very confused'],a:1},
+    {w:'TRUCULENT',d:'Eager to argue or fight',c:['Very gentle','Very shy','Eager to argue or fight','Very forgiving'],a:2},
+    {w:'UMBRAGE',d:'Offense or annoyance',c:['Great joy','Offense or annoyance','Deep respect','Strong loyalty'],a:1},
+    {w:'VENAL',d:'Susceptible to bribery',c:['Of highest moral integrity','Susceptible to bribery','Very forgiving','Extremely wise'],a:1},
+    {w:'BELLICOSE',d:'Eager to fight; aggressive',c:['Very peaceful','Eager to fight; aggressive','Very shy','Very forgiving'],a:1},
+    {w:'CALUMNY',d:'The making of false damaging statements',c:['Honest truthful praise','The making of false statements','A deep debate','A legal agreement'],a:1},
+    {w:'DIDACTIC',d:'Intended to teach a moral lesson',c:['Purely for entertainment','Intended to teach a lesson','Very confusing','Extremely dangerous'],a:1},
+    {w:'ENERVATE',d:'To drain someone of energy',c:['To fill with energy','To drain of energy','To make very angry','To make confused'],a:1},
+    {w:'FATUOUS',d:'Silly and pointless',c:['Very wise','Silly and pointless','Very helpful','Very dangerous'],a:1},
+    {w:'GARRULOUS',d:'Excessively talkative on trivial things',c:['Very quiet','Excessively talkative','Very thoughtful','Very angry'],a:1},
+    {w:'HUBRIS',d:'Excessive pride or overconfidence',c:['Very humble','Extreme courage','Excessive pride','Very great sadness'],a:2},
+    {w:'IGNOMINIOUS',d:'Causing public disgrace',c:['Deserving great honor','Causing public disgrace','Very private','Very ordinary'],a:1},
+    {w:'JOCULAR',d:'Characterized by joking',c:['Very serious','Characterized by joking','Very angry','Very quiet'],a:1},
+    {w:'LOQUACIOUS',d:'Tending to talk a great deal',c:['Very quiet','Extremely angry','Tending to talk a great deal','Very forgiving'],a:2},
+    {w:'MALFEASANCE',d:'Wrongdoing by a public official',c:['Excellent public service','Wrongdoing by a public official','A legal contract','Charitable work'],a:1},
+    {w:'NASCENT',d:'Just coming into existence',c:['Very old and established','Just coming into existence','Very large and powerful','Very loud'],a:1},
+    {w:'OBFUSCATE',d:'To make unclear or unintelligible',c:['To make perfectly clear','To make unclear','To make louder','To strengthen'],a:1},
+    {w:'PERNICIOUS',d:'Having a harmful effect gradually',c:['Very beneficial','Having a harmful effect gradually','Very beautiful','Very quiet'],a:1},
+    {w:'WINSOME',d:'Attractive or appealing',c:['Very unattractive','Extremely dangerous','Very boring','Attractive or appealing'],a:3},
+    {w:'ZEALOTRY',d:'Fanatical uncompromising pursuit',c:['Relaxed indifference','Fanatical uncompromising pursuit','Moderate approach','Very slow progress'],a:1},
+    {w:'ABSTRUSE',d:'Difficult to understand; obscure',c:['Very easy to understand','Difficult to understand','Very common','Very loud'],a:1},
+    {w:'MENDACIOUS',d:'Not telling the truth',c:['Very honest','Not telling the truth','Very brave','Very generous'],a:1},
+    {w:'LETHARGIC',d:'Sluggish and lacking energy',c:['Very energetic','Very angry','Sluggish and lacking energy','Very generous'],a:2},
+    {w:'IMPETUOUS',d:'Acting without thinking',c:['Very careful and thoughtful','Acting without thinking','Very slow','Very quiet'],a:1},
+    {w:'NEBULOUS',d:'Vague and unclear in form',c:['Very clear and defined','Vague and unclear','Very loud','Very beautiful'],a:1},
+    {w:'ACRIMONY',d:'Bitterness or ill feeling',c:['Great warmth and affection','Bitterness or ill feeling','A type of sweet food','A cheerful celebration'],a:1},
+  ],
+  4:[ // Expert
+    {w:'SOLIPSISM',d:'The view that only one\'s own mind is certain',c:['Belief in collective consciousness','The view only one\'s mind is certain','Study of social systems','Philosophy of time'],a:1},
+    {w:'EQUIPOISE',d:'Mental calmness and composure',c:['Physical strength','Complete mental chaos','Mental calmness','Athletic ability'],a:2},
+    {w:'APOPHENIA',d:'Perceiving patterns in unrelated things',c:['Inability to recognize patterns','Perceiving patterns in unrelated things','Fear of open spaces','Love of mathematics'],a:1},
+    {w:'CATHEXIS',d:'Concentration of mental energy on one idea',c:['Equal distribution of thought','Concentration of mental energy on one idea','Physical exercise','A type of grammar'],a:1},
+    {w:'DEFENESTRATION',d:'The act of throwing someone out a window',c:['The act of opening a window','The act of throwing out a window','A construction method','A type of legal plea'],a:1},
+    {w:'HEBETUDE',d:'The state of being dull or lethargic',c:['A state of great excitement','The state of being dull','A type of illness','Great mental agility'],a:1},
+    {w:'INELUCTABLE',d:'Unable to be resisted or avoided',c:['Easily avoided','Unable to be resisted','Very simple','Completely optional'],a:1},
+    {w:'JEJUNE',d:'Naive, simplistic, or dull',c:['Very sophisticated','Naive, simplistic, or dull','Extremely exciting','Very colorful'],a:1},
+    {w:'LIMINAL',d:'Relating to a transitional stage',c:['Relating to a fixed state','Relating to a transitional stage','Very bright','Extremely loud'],a:1},
+    {w:'MERETRICIOUS',d:'Apparently attractive but false',c:['Genuinely attractive and honest','Apparently attractive but false','Very dull','Very dangerous'],a:1},
+    {w:'NUMINOUS',d:'Having a strong spiritual quality',c:['Completely secular','Having a strong spiritual quality','Very physical','Very loud'],a:1},
+    {w:'OBSEQUIOUS',d:'Excessively obedient or attentive',c:['Very rebellious','Excessively obedient','Very forgetful','Very courageous'],a:1},
+    {w:'PERSPICACIOUS',d:'Having ready insight; shrewd',c:['Very slow to understand','Having ready insight','Very emotional','Very forgetful'],a:1},
+    {w:'RECONDITE',d:'Not known by many; obscure',c:['Very widely known','Not known by many','Very loud','Very common'],a:1},
+    {w:'TENDENTIOUS',d:'Promoting a particular cause; biased',c:['Completely objective','Promoting a particular cause; biased','Very vague','Very generous'],a:1},
+    {w:'VELLEITY',d:'A wish too weak to lead to action',c:['Very strong determination','A wish too weak to act','A legal contract','A physical sensation'],a:1},
+    {w:'WELTANSCHAUUNG',d:'A particular philosophy or view of life',c:['A lack of any world view','A philosophy of life','A type of food','A scientific measurement'],a:1},
+    {w:'ZEUGMA',d:'One word applied to two different uses',c:['A mathematical proof','One word applied to two uses','A form of dance','A building style'],a:1},
+    {w:'ANACHRONISM',d:'Something from a different time period',c:['Something very modern','Something from a different period','A type of puzzle','A form of government'],a:1},
+    {w:'BILDUNGSROMAN',d:'A novel about moral growth of a protagonist',c:['A scientific text','A novel about moral growth','A collection of poetry','A political manifesto'],a:1},
+    {w:'KVETCH',d:'To complain persistently',c:['To praise enthusiastically','To complain persistently','To work diligently','To travel widely'],a:1},
+    {w:'GASCONADE',d:'Extravagant boasting',c:['Extreme modesty','Extravagant boasting','A type of cooking','A calm discussion'],a:1},
+    {w:'ERSTWHILE',d:'Former; belonging to a past time',c:['Very current and modern','Former; of a past time','Belonging to the future','Very common'],a:1},
+    {w:'FRACTIOUS',d:'Easily irritated; unruly',c:['Very calm and cooperative','Very happy','Easily irritated; unruly','Very generous'],a:2},
+    {w:'SIBILANT',d:'Making a hissing sound',c:['Making a booming sound','Very silent','Making a hissing sound','Very musical'],a:2},
+    {w:'ULULATION',d:'A long wavering wail of emotion',c:['Complete silence','A long wavering wail','A type of dance','A mathematical concept'],a:1},
+    {w:'QUIETUS',d:'Death or something that causes it',c:['A new beginning','Death or something causing it','A type of music','A period of great activity'],a:1},
+    {w:'XENIAL',d:'Relating to hospitality',c:['Relating to hostility','Relating to hospitality','Relating to science','Relating to art'],a:1},
+    {w:'PANEGYRIC',d:'A public speech praising someone',c:['A harsh public criticism','A public speech of praise','A type of food','A scientific report'],a:1},
+    {w:'OTIOSE',d:'Serving no practical purpose',c:['Extremely practical and useful','Serving no practical purpose','Very energetic','Very important'],a:1},
+  ]
+};
+
+// ODD ONE OUT — 5 levels, 25+ per level, words SHUFFLED at render time
+const ODD = {
+  0:[ // Starter
+    {ws:['APPLE','BANANA','CARROT','GRAPE'],o:2,r:'CARROT is a vegetable; the others are fruits.'},
+    {ws:['RED','BLUE','CIRCLE','GREEN'],o:2,r:'CIRCLE is a shape; the others are colors.'},
+    {ws:['CAT','DOG','BIRD','CHAIR'],o:3,r:'CHAIR is furniture; the others are animals.'},
+    {ws:['SWIM','RUN','JUMP','SLEEP'],o:3,r:'SLEEP is rest; the others are active movements.'},
+    {ws:['LION','TIGER','ROSE','WOLF'],o:2,r:'ROSE is a flower; the others are wild animals.'},
+    {ws:['MONDAY','APRIL','FRIDAY','SUNDAY'],o:1,r:'APRIL is a month; the others are days of the week.'},
+    {ws:['PIANO','DRUM','GUITAR','PENCIL'],o:3,r:'PENCIL is a writing tool; the others are instruments.'},
+    {ws:['RAIN','SNOW','CLOUD','BOOK'],o:3,r:'BOOK is not related to weather; the others are.'},
+    {ws:['ONE','TWO','BLUE','FIVE'],o:2,r:'BLUE is a color, not a number.'},
+    {ws:['HAPPY','SAD','ANGRY','TABLE'],o:3,r:'TABLE is furniture, not an emotion.'},
+    {ws:['SHIRT','PANTS','SHOES','SPOON'],o:3,r:'SPOON is cutlery; the others are clothing.'},
+    {ws:['SQUARE','CIRCLE','TRIANGLE','POTATO'],o:3,r:'POTATO is food; the others are shapes.'},
+    {ws:['RIVER','LAKE','OCEAN','DESERT'],o:3,r:'DESERT is dry land; the others are bodies of water.'},
+    {ws:['BUS','TRAIN','CAR','BUILDING'],o:3,r:'BUILDING is not a vehicle; the others are.'},
+    {ws:['BREAD','RICE','PASTA','WATER'],o:3,r:'WATER is a drink; the others are solid foods.'},
+    {ws:['ROSE','TULIP','DAISY','TREE'],o:3,r:'TREE is not a flower; the others are flowers.'},
+    {ws:['SPRING','SUMMER','WINTER','MORNING'],o:3,r:'MORNING is a time of day, not a season.'},
+    {ws:['NORTH','SOUTH','EAST','ORANGE'],o:3,r:'ORANGE is a color/fruit, not a compass direction.'},
+    {ws:['NOSE','EAR','EYE','ELBOW'],o:3,r:'ELBOW is a joint, not a facial sense organ.'},
+    {ws:['DOG','PARROT','HAMSTER','SHARK'],o:3,r:'SHARK lives in the sea; the others are common pets.'},
+    {ws:['TENNIS','SOCCER','CHESS','SWIMMING'],o:2,r:'CHESS is a board game; the others are physical sports.'},
+    {ws:['MARS','JUPITER','MOON','SATURN'],o:2,r:'MOON is a satellite, not a planet.'},
+    {ws:['FRENCH','SPANISH','ENGLISH','MATHS'],o:3,r:'MATHS is a subject, not a language.'},
+    {ws:['COPPER','IRON','WOOD','SILVER'],o:2,r:'WOOD is not a metal; the others are.'},
+    {ws:['WHALE','DOLPHIN','SHARK','EAGLE'],o:3,r:'EAGLE is a bird; the others are sea creatures.'},
+  ],
+  1:[ // Explorer
+    {ws:['SIMILE','METAPHOR','HAIKU','PERSONIFICATION'],o:2,r:'HAIKU is a poem form; the others are figures of speech.'},
+    {ws:['NOUN','VERB','ADJECTIVE','PARAGRAPH'],o:3,r:'PARAGRAPH is a text unit; the others are parts of speech.'},
+    {ws:['HYDROGEN','OXYGEN','NITROGEN','GOLD'],o:3,r:'GOLD is a metal element; the others are gases.'},
+    {ws:['DEMOCRACY','MONARCHY','REPUBLIC','ECONOMY'],o:3,r:'ECONOMY is not a type of government; the others are.'},
+    {ws:['ATLAS','DICTIONARY','THESAURUS','NOVEL'],o:3,r:'NOVEL is fiction; the others are reference books.'},
+    {ws:['VOLCANO','EARTHQUAKE','HURRICANE','LIBRARY'],o:3,r:'LIBRARY is not a natural disaster.'},
+    {ws:['TRIANGLE','RECTANGLE','PENTAGON','DIAMETER'],o:3,r:'DIAMETER is a measurement; the others are shapes.'},
+    {ws:['SONNET','BALLAD','HAIKU','PARAGRAPH'],o:3,r:'PARAGRAPH is prose; the others are poetry forms.'},
+    {ws:['MAMMAL','REPTILE','AMPHIBIAN','MINERAL'],o:3,r:'MINERAL is not a living creature class.'},
+    {ws:['PACIFIC','ATLANTIC','INDIAN','MEDITERRANEAN'],o:3,r:'MEDITERRANEAN is a sea, not a full ocean.'},
+    {ws:['NEWTON','EINSTEIN','DARWIN','SHAKESPEARE'],o:3,r:'SHAKESPEARE was a writer; the others were scientists.'},
+    {ws:['CONTINENT','COUNTRY','CITY','GOVERNMENT'],o:3,r:'GOVERNMENT is a system, not a geographic location.'},
+    {ws:['COMEDY','TRAGEDY','DRAMA','BIOGRAPHY'],o:3,r:'BIOGRAPHY is non-fiction; the others are fictional genres.'},
+    {ws:['COPPER','IRON','BRONZE','SILVER'],o:2,r:'BRONZE is an alloy; the others are pure elements.'},
+    {ws:['METAPHOR','ALLITERATION','RHYME','EQUATION'],o:3,r:'EQUATION is mathematical; the others are literary devices.'},
+    {ws:['PHOTOSYNTHESIS','RESPIRATION','DIGESTION','ALGEBRA'],o:3,r:'ALGEBRA is mathematics; the others are biological processes.'},
+    {ws:['PROTON','NEUTRON','ELECTRON','MOLECULE'],o:3,r:'MOLECULE is a compound; the others are subatomic particles.'},
+    {ws:['ISOSCELES','EQUILATERAL','SCALENE','RHOMBUS'],o:3,r:'RHOMBUS is a quadrilateral; the others are types of triangles.'},
+    {ws:['ALLEGRO','PIANISSIMO','FORTE','ITALICS'],o:3,r:'ITALICS is typography; the others are musical dynamics.'},
+    {ws:['SONATA','CONCERTO','SYMPHONY','HAIKU'],o:3,r:'HAIKU is a poem; the others are musical compositions.'},
+    {ws:['LATITUDE','LONGITUDE','ALTITUDE','MAGNITUDE'],o:3,r:'MAGNITUDE is a general measure; the others are geographic coordinates.'},
+    {ws:['OSMOSIS','DIFFUSION','MITOSIS','EVAPORATION'],o:2,r:'MITOSIS is cell division; the others are movement/transfer processes.'},
+    {ws:['NEWTON','JOULE','PASCAL','HAMLET'],o:3,r:'HAMLET is a Shakespeare play; the others are units of measurement.'},
+    {ws:['HERBIVORE','CARNIVORE','OMNIVORE','PREDATOR'],o:3,r:'PREDATOR describes a hunting role; the others are diet classifications.'},
+    {ws:['SUFFIX','PREFIX','SYLLABLE','EQUATION'],o:3,r:'EQUATION is mathematical; the others are word/language parts.'},
+  ],
+  2:[ // Challenger
+    {ws:['SYNTAX','SEMANTICS','PHONOLOGY','CALCULUS'],o:3,r:'CALCULUS is mathematics; the others are branches of linguistics.'},
+    {ws:['PLACEBO','SYMPTOM','DIAGNOSIS','THEOREM'],o:3,r:'THEOREM is mathematical; the others are medical terms.'},
+    {ws:['SOLILOQUY','MONOLOGUE','DIALOGUE','STANZA'],o:3,r:'STANZA is poetic; the others are theatrical speech forms.'},
+    {ws:['BAROQUE','ROMANTICISM','CUBISM','KEYNESIAN'],o:3,r:'KEYNESIAN is economic theory; the others are art movements.'},
+    {ws:['IAMBIC','TROCHAIC','SPONDAIC','LYRICAL'],o:3,r:'LYRICAL is a general quality; the others are specific metrical feet.'},
+    {ws:['PHOTON','QUARK','BOSON','GENOME'],o:3,r:'GENOME is biological; the others are particle physics concepts.'},
+    {ws:['ALLEGRO','ANDANTE','PRESTO','ITALICS'],o:3,r:'ITALICS is typography; the others are musical tempo markings.'},
+    {ws:['TAXONOMY','ECOLOGY','GENETICS','RHETORIC'],o:3,r:'RHETORIC is persuasion/language; the others are branches of biology.'},
+    {ws:['CONNOTATION','DENOTATION','ALLUSION','VELOCITY'],o:3,r:'VELOCITY is physics; the others are literary/linguistic concepts.'},
+    {ws:['PROTAGONIST','ANTAGONIST','NARRATOR','EPILOGUE'],o:3,r:'EPILOGUE is a text section; the others are story roles.'},
+    {ws:['TECTONIC','SEISMIC','VOLCANIC','PHOTONIC'],o:3,r:'PHOTONIC relates to light; the others relate to geological activity.'},
+    {ws:['ALLEGORY','PARADOX','IRONY','GENOME'],o:3,r:'GENOME is biological; the others are literary/rhetorical devices.'},
+    {ws:['REPUBLIC','OLIGARCHY','THEOCRACY','LONGITUDE'],o:3,r:'LONGITUDE is geographic; the others are forms of government.'},
+    {ws:['ABSURDISM','EXISTENTIALISM','NIHILISM','CAPITALISM'],o:3,r:'CAPITALISM is economic; the others are philosophical movements.'},
+    {ws:['APOGEE','PERIGEE','ZENITH','EQUINOX'],o:3,r:'EQUINOX is a time event; the others are positional astronomical points.'},
+    {ws:['MORPHEME','PHONEME','LEXEME','GENOME'],o:3,r:'GENOME is biological; the others are units in linguistics.'},
+    {ws:['POLYPHONY','HOMOPHONY','MONOPHONY','ALLEGORY'],o:3,r:'ALLEGORY is a narrative form; the others are musical textures.'},
+    {ws:['CATHARSIS','HAMARTIA','PERIPETEIA','SYNCOPATION'],o:3,r:'SYNCOPATION is musical; the others are elements of Greek tragedy.'},
+    {ws:['FEUDALISM','MERCANTILISM','IMPERIALISM','NIHILISM'],o:3,r:'NIHILISM is a philosophy; the others are historical political-economic systems.'},
+    {ws:['DEONTOLOGY','CONSEQUENTIALISM','VIRTUE ETHICS','BEHAVIOURISM'],o:3,r:'BEHAVIOURISM is psychology; the others are ethical theories.'},
+    {ws:['EMPIRICISM','RATIONALISM','PRAGMATISM','IMPRESSIONISM'],o:3,r:'IMPRESSIONISM is an art movement; the others are epistemological philosophies.'},
+    {ws:['SONNET','ODE','HAIKU','ALLEGORY'],o:3,r:'ALLEGORY is a narrative device, not a poem form.'},
+    {ws:['HERBIVORE','CARNIVORE','OMNIVORE','PRODUCER'],o:3,r:'PRODUCER is an ecological role; the others are diet-based animal classifications.'},
+    {ws:['MITOSIS','MEIOSIS','OSMOSIS','DIFFUSION'],o:0,r:'MITOSIS produces identical cells; MEIOSIS produces gametes — both are division types. OSMOSIS and DIFFUSION are movement processes.'},
+    {ws:['LYRIC','NARRATIVE','DRAMATIC','IONIC'],o:3,r:'IONIC is an architectural column style; the others are poetry types.'},
+  ],
+  3:[ // Advanced
+    {ws:['STOICISM','EPICUREANISM','HEDONISM','KEYNESIAN'],o:3,r:'KEYNESIAN is economic; the others are ancient Greek philosophical schools.'},
+    {ws:['KANTIAN','UTILITARIAN','ARISTOTELIAN','DARWINIAN'],o:3,r:'DARWINIAN is scientific; the others are ethical/philosophical frameworks.'},
+    {ws:['CATHARSIS','HUBRIS','HAMARTIA','SOLILOQUY'],o:3,r:'SOLILOQUY is a dramatic device; the others are tragic concepts.'},
+    {ws:['SYNECDOCHE','METONYMY','CHIASMUS','TAXONOMY'],o:3,r:'TAXONOMY is scientific classification; the others are rhetorical devices.'},
+    {ws:['HEGEMONY','SOVEREIGNTY','SUZERAINTY','PHONOLOGY'],o:3,r:'PHONOLOGY is linguistics; the others are political science concepts.'},
+    {ws:['PANOPTICON','SIMULACRA','DIALECTIC','CALCULUS'],o:3,r:'CALCULUS is mathematics; the others are concepts in critical theory.'},
+    {ws:['APHORISM','EPIGRAM','MAXIM','HYPOTHESIS'],o:3,r:'HYPOTHESIS is scientific; the others are short witty sayings.'},
+    {ws:['LACONIC','TERSE','VERBOSE','SUCCINCT'],o:2,r:'VERBOSE means wordy; the others mean brief and concise.'},
+    {ws:['PTOLEMAIC','COPERNICAN','NEWTONIAN','KEYNESIAN'],o:3,r:'KEYNESIAN is economic; the others are scientific cosmological models.'},
+    {ws:['CATHARSIS','ANAGNORISIS','PERIPETEIA','SYNCOPATION'],o:3,r:'SYNCOPATION is musical; the others are elements of Greek tragedy.'},
+    {ws:['HERMENEUTICS','SEMIOTICS','EPISTEMOLOGY','CHROMATOGRAPHY'],o:3,r:'CHROMATOGRAPHY is a lab technique; the others are branches of philosophy.'},
+    {ws:['DEONTOLOGY','CONSEQUENTIALISM','VIRTUE','BEHAVIOURISM'],o:3,r:'BEHAVIOURISM is psychology; the others are ethical theories.'},
+    {ws:['MORPHEME','PHONEME','LEXEME','ADENINE'],o:3,r:'ADENINE is a nucleotide base; the others are linguistic units.'},
+    {ws:['POLYPHONY','HOMOPHONY','MONOPHONY','HEGEMONY'],o:3,r:'HEGEMONY is political dominance; the others are musical textures.'},
+    {ws:['BILDUNGSROMAN','PICARESQUE','EPISTOLARY','TAXONOMY'],o:3,r:'TAXONOMY is scientific; the others are novel types/structures.'},
+    {ws:['EMPIRICISM','RATIONALISM','PRAGMATISM','FUTURISM'],o:3,r:'FUTURISM is an art movement; the others are epistemological positions.'},
+    {ws:['SOLIPSISM','IDEALISM','MATERIALISM','FUTURISM'],o:3,r:'FUTURISM is an art/design movement; the others are metaphysical positions.'},
+    {ws:['THERMODYNAMICS','QUANTUM MECHANICS','RELATIVITY','SURREALISM'],o:3,r:'SURREALISM is an art movement; the others are branches of physics.'},
+    {ws:['FREUDIAN','JUNGIAN','ADLERIAN','KEYNESIAN'],o:3,r:'KEYNESIAN is economic; the others are schools of psychology.'},
+    {ws:['IAMBIC PENTAMETER','HEXAMETER','TROCHAIC','SONATA FORM'],o:3,r:'SONATA FORM is musical; the others are poetic meters.'},
+    {ws:['PERISTALSIS','HOMEOSTASIS','OSMOSIS','PARADOX'],o:3,r:'PARADOX is logical; the others are biological processes.'},
+    {ws:['GOTHIC','BAROQUE','NEOCLASSICAL','EMPIRICISM'],o:3,r:'EMPIRICISM is a philosophy; the others are architectural/art styles.'},
+    {ws:['HEGEMONY','SOVEREIGNTY','SUZERAINTY','CHRONOLOGY'],o:3,r:'CHRONOLOGY is the study of time; the others are political authority concepts.'},
+    {ws:['APOGEE','PERIGEE','PERIHELION','EQUINOX'],o:3,r:'EQUINOX is a temporal event; the others are orbital position terms.'},
+    {ws:['LOGOS','ETHOS','PATHOS','COSMOS'],o:3,r:'COSMOS refers to the universe; LOGOS, ETHOS, PATHOS are Aristotelian rhetorical appeals.'},
+  ],
+  4:[ // Expert
+    {ws:['HERMENEUTICS','PHENOMENOLOGY','ONTOLOGY','SEISMOLOGY'],o:3,r:'SEISMOLOGY is the science of earthquakes; the others are branches of philosophy.'},
+    {ws:['DIALECTICAL MATERIALISM','LOGICAL POSITIVISM','PHENOMENOLOGY','BEHAVIOURISM'],o:3,r:'BEHAVIOURISM is psychology; the others are philosophical traditions.'},
+    {ws:['ANAGNORISIS','PERIPETEIA','HAMARTIA','LEITMOTIF'],o:3,r:'LEITMOTIF is a musical concept; the others are elements of Aristotelian tragedy.'},
+    {ws:['ENTELECHY','EUDAIMONIA','PHRONESIS','EMPIRICISM'],o:3,r:'EMPIRICISM is an epistemological position; the others are Aristotelian concepts.'},
+    {ws:['APOPHENIA','PAREIDOLIA','PATTERNICITY','ONTOLOGY'],o:3,r:'ONTOLOGY is a branch of philosophy; the others are pattern-perception phenomena.'},
+    {ws:['SIMULACRUM','HYPERREALITY','SPECTACLE','SYLLOGISM'],o:3,r:'SYLLOGISM is a form of logical argument; the others are postmodern media theory concepts.'},
+    {ws:['POLYPHONIC','CONTRAPUNTAL','FUGAL','DIALECTICAL'],o:3,r:'DIALECTICAL is philosophical; the others are specific musical composition techniques.'},
+    {ws:['LACANIAN','FREUDIAN','JUNGIAN','KEYNESIAN'],o:3,r:'KEYNESIAN is economic; the others are psychoanalytic schools of thought.'},
+    {ws:['HETERODIEGETIC','HOMODIEGETIC','EXTRADIEGETIC','STOCHASTIC'],o:3,r:'STOCHASTIC is a mathematical term; the others are narrative theory terms.'},
+    {ws:['APORIA','ANTINOMY','PARALOGISM','ASSONANCE'],o:3,r:'ASSONANCE is a poetic device; the others are logical/philosophical terms.'},
+    {ws:['SEMIOSIS','POLYSEMY','DENOTATION','MITOSIS'],o:3,r:'MITOSIS is cell division; the others are semiotic/linguistic concepts.'},
+    {ws:['PALIMPSEST','INTERTEXTUALITY','BRICOLAGE','PERISTALSIS'],o:3,r:'PERISTALSIS is a biological process; the others are literary/cultural theory terms.'},
+    {ws:['APOCRYPHA','HAGIOGRAPHY','EXEGESIS','TAXONOMY'],o:3,r:'TAXONOMY is scientific classification; the others are related to religious texts.'},
+    {ws:['ENTHALPY','ENTROPY','GIBBS FREE ENERGY','CATHARSIS'],o:3,r:'CATHARSIS is a literary concept; the others are thermodynamic quantities.'},
+    {ws:['QUANTUM ENTANGLEMENT','WAVE FUNCTION','SUPERPOSITION','ALLEGORY'],o:3,r:'ALLEGORY is literary; the others are quantum mechanics concepts.'},
+    {ws:['DASEIN','EXISTENZ','ANGST','OSMOSIS'],o:3,r:'OSMOSIS is a biological process; the others are Heideggerian/existential concepts.'},
+    {ws:['RHIZOME','DETERRITORIALIZATION','ASSEMBLAGE','CHLOROPHYLL'],o:3,r:'CHLOROPHYLL is a biological pigment; the others are Deleuze and Guattari philosophical concepts.'},
+    {ws:['EPISTEME','TECHNE','PHRONESIS','GENOME'],o:3,r:'GENOME is biological; the others are Greek modes of knowledge.'},
+    {ws:['LOGOCENTRISM','PHONOCENTRISM','DIFFERANCE','SYMBIOSIS'],o:3,r:'SYMBIOSIS is biological; the others are Derrida\'s deconstructionist concepts.'},
+    {ws:['TELOS','ARCHE','APEIRON','CHROMOSOME'],o:3,r:'CHROMOSOME is biological; the others are ancient Greek philosophical concepts.'},
+    {ws:['CHIASMUS','ANAPHORA','EPIPHORA','HOMOLOGOUS'],o:3,r:'HOMOLOGOUS is a biological/mathematical term; the others are rhetorical repetition devices.'},
+    {ws:['THERMOLYSIS','PHOTOLYSIS','HYDROLYSIS','SYLLOGISM'],o:3,r:'SYLLOGISM is logic; the others are chemical decomposition reactions.'},
+    {ws:['GEOSYNCHRONOUS','GEOSTATIONARY','ELLIPTICAL','DIALECTICAL'],o:3,r:'DIALECTICAL is philosophical; the others are orbital classifications.'},
+    {ws:['NUCLEOPHILE','ELECTROPHILE','AMPHIPHILE','BIBLIOPHILE'],o:3,r:'BIBLIOPHILE is a lover of books; the others are chemistry terms for molecular attraction.'},
+    {ws:['BILDUNGSROMAN','KÜNSTLERROMAN','ENTWICKLUNGSROMAN','BEHAVIOURISM'],o:3,r:'BEHAVIOURISM is psychology; the others are German novel subgenre classifications.'},
+  ]
+};
+
+// ANALOGY — 5 levels
+const ANALOGY = {
+  0:[
+    {q:'CAT is to KITTEN as DOG is to ___',c:['PUPPY','CUB','FOAL','CALF'],a:0,e:'A kitten is a baby cat; a puppy is a baby dog.'},
+    {q:'UP is to DOWN as HOT is to ___',c:['WARM','FIRE','COLD','COOK'],a:2,e:'These are opposite pairs — up/down, hot/cold.'},
+    {q:'FISH is to WATER as BIRD is to ___',c:['NEST','SKY','WING','EGG'],a:1,e:'A fish lives in water; a bird lives in the sky.'},
+    {q:'DAY is to NIGHT as SUN is to ___',c:['RAIN','CLOUD','MOON','STAR'],a:2,e:'Day has the sun; night has the moon.'},
+    {q:'BOOK is to READ as MUSIC is to ___',c:['SING','LISTEN','PLAY','WRITE'],a:1,e:'You read a book; you listen to music.'},
+    {q:'PENCIL is to DRAW as KNIFE is to ___',c:['CUT','STAB','COOK','CLEAN'],a:0,e:'A pencil is used to draw; a knife is used to cut.'},
+    {q:'HAPPY is to LAUGH as SAD is to ___',c:['SMILE','CRY','FROWN','SIGH'],a:1,e:'We laugh when happy; we cry when sad.'},
+    {q:'GLOVE is to HAND as SHOE is to ___',c:['SOCK','LEG','FOOT','HEEL'],a:2,e:'A glove covers a hand; a shoe covers a foot.'},
+    {q:'APPLE is to TREE as GRAPE is to ___',c:['BUSH','VINE','PLANT','BRANCH'],a:1,e:'Apples grow on trees; grapes grow on vines.'},
+    {q:'LION is to PRIDE as WOLF is to ___',c:['HERD','FLOCK','PACK','SWARM'],a:2,e:'A group of lions is a pride; wolves travel in a pack.'},
+    {q:'DOCTOR is to HOSPITAL as TEACHER is to ___',c:['OFFICE','LIBRARY','SCHOOL','STUDIO'],a:2,e:'Doctors work at hospitals; teachers work at schools.'},
+    {q:'COLD is to ICE as HOT is to ___',c:['FIRE','STEAM','WATER','SUN'],a:0,e:'Ice is frozen cold; fire is burning hot.'},
+    {q:'CHEF is to KITCHEN as PILOT is to ___',c:['AIRPORT','PLANE','SKY','COCKPIT'],a:3,e:'A chef works in a kitchen; a pilot works in a cockpit.'},
+    {q:'FINGER is to HAND as TOE is to ___',c:['NAIL','FOOT','LEG','SOCK'],a:1,e:'Fingers are part of a hand; toes are part of a foot.'},
+    {q:'KING is to CASTLE as POPE is to ___',c:['CHURCH','PALACE','VATICAN','THRONE'],a:2,e:'A king lives in a castle; the Pope lives in the Vatican.'},
+  ],
+  1:[
+    {q:'CHAPTER is to BOOK as EPISODE is to ___',c:['MOVIE','SERIES','ACTOR','SCRIPT'],a:1,e:'A chapter is part of a book; an episode is part of a series.'},
+    {q:'PAINTER is to BRUSH as SCULPTOR is to ___',c:['PAINT','CHISEL','CANVAS','CLAY'],a:1,e:'A painter\'s main tool is a brush; a sculptor uses a chisel.'},
+    {q:'ASTRONOMER is to STARS as GEOLOGIST is to ___',c:['ANIMALS','ROCKS','OCEANS','PLANTS'],a:1,e:'Astronomers study stars; geologists study rocks.'},
+    {q:'DEMOCRACY is to VOTES as MONARCHY is to ___',c:['LAWS','ARMY','BIRTH','WEALTH'],a:2,e:'Democracy is determined by votes; monarchy by birth.'},
+    {q:'NOVEL is to CHAPTERS as POEM is to ___',c:['PAGES','STANZAS','VERSES','LINES'],a:1,e:'A novel is divided into chapters; a poem into stanzas.'},
+    {q:'THERMOMETER is to TEMPERATURE as BAROMETER is to ___',c:['RAINFALL','AIR PRESSURE','HUMIDITY','WIND SPEED'],a:1,e:'A thermometer measures temperature; a barometer measures air pressure.'},
+    {q:'HERBIVORE is to PLANTS as CARNIVORE is to ___',c:['WATER','PLANTS','MEAT','GRASS'],a:2,e:'Herbivores eat plants; carnivores eat meat.'},
+    {q:'ORCHESTRA is to CONDUCTOR as ARMY is to ___',c:['SOLDIER','GENERAL','COLONEL','CAPTAIN'],a:1,e:'An orchestra is led by a conductor; an army by a general.'},
+    {q:'ATLAS is to MAPS as DICTIONARY is to ___',c:['WORDS','FACTS','NUMBERS','STORIES'],a:0,e:'An atlas contains maps; a dictionary contains words.'},
+    {q:'COMEDY is to LAUGHTER as TRAGEDY is to ___',c:['ANGER','TEARS','BOREDOM','FEAR'],a:1,e:'Comedy evokes laughter; tragedy evokes tears.'},
+    {q:'LATITUDE is to HORIZONTAL as LONGITUDE is to ___',c:['VERTICAL','DIAGONAL','CIRCULAR','PARALLEL'],a:0,e:'Latitude lines run horizontally; longitude lines run vertically.'},
+    {q:'PHOTOSYNTHESIS is to PLANTS as RESPIRATION is to ___',c:['PLANTS','ROCKS','ANIMALS','WATER'],a:2,e:'Plants photosynthesize; animals respire for energy.'},
+    {q:'SONNET is to 14 LINES as HAIKU is to ___',c:['3 LINES','5 LINES','7 LINES','17 SYLLABLES'],a:0,e:'A sonnet has 14 lines; a haiku has 3 lines.'},
+    {q:'SIMILE is to LIKE/AS as METAPHOR is to ___',c:['AND','IS','BUT','SO'],a:1,e:'Similes use "like" or "as"; metaphors use "is" to compare directly.'},
+    {q:'BREAD is to BAKER as CAR is to ___',c:['DRIVER','ENGINEER','MECHANIC','BUILDER'],a:1,e:'A baker makes bread; an engineer designs/makes cars.'},
+  ],
+  2:[
+    {q:'ETYMOLOGY is to WORDS as CARTOGRAPHY is to ___',c:['STORIES','MAPS','STARS','BONES'],a:1,e:'Etymology studies word origins; cartography is the making of maps.'},
+    {q:'CATHARSIS is to TRAGEDY as ANAGNORISIS is to ___',c:['COMEDY','EPIC','RECOGNITION','CHORUS'],a:2,e:'Catharsis is emotional release; anagnorisis is the protagonist\'s moment of recognition.'},
+    {q:'CAPITALISM is to PROFIT as COMMUNISM is to ___',c:['EQUALITY','FREEDOM','MONARCHY','DEMOCRACY'],a:0,e:'Capitalism centers on profit; communism centers on collective equality.'},
+    {q:'SYNTAX is to GRAMMAR as MELODY is to ___',c:['RHYTHM','HARMONY','MUSIC','LYRICS'],a:2,e:'Syntax is the rule system of grammar; melody is a fundamental element of music.'},
+    {q:'EMPIRICISM is to EXPERIENCE as RATIONALISM is to ___',c:['FEELING','REASON','INTUITION','FAITH'],a:1,e:'Empiricism bases knowledge on experience; rationalism on reason.'},
+    {q:'PROTAGONIST is to HERO as ANTAGONIST is to ___',c:['VILLAIN','NARRATOR','SIDEKICK','CHORUS'],a:0,e:'Protagonist = hero; antagonist = villain.'},
+    {q:'DENOTATION is to DEFINITION as CONNOTATION is to ___',c:['SPELLING','IMPLICATION','GRAMMAR','SYNONYM'],a:1,e:'Denotation is the literal meaning; connotation is the implied meaning.'},
+    {q:'OSMOSIS is to WATER as DIFFUSION is to ___',c:['HEAT','PARTICLES','LIGHT','ELECTRICITY'],a:1,e:'Osmosis specifically moves water; diffusion moves particles generally.'},
+    {q:'IAMB is to UNSTRESSED-STRESSED as TROCHEE is to ___',c:['STRESSED-UNSTRESSED','UNSTRESSED-UNSTRESSED','LONG-SHORT','EQUAL'],a:0,e:'An iamb goes unstressed-stressed; a trochee goes stressed-unstressed.'},
+    {q:'GENOME is to GENETICS as COSMOS is to ___',c:['CHEMISTRY','BIOLOGY','COSMOLOGY','GEOLOGY'],a:2,e:'The genome is studied in genetics; the cosmos in cosmology.'},
+    {q:'ALLEGORY is to SYMBOLISM as PARADOX is to ___',c:['RHYME','CONTRADICTION','SIMILE','METAPHOR'],a:1,e:'Allegory works through symbolism; paradox works through contradiction.'},
+    {q:'HEGEMONY is to CULTURE as SOVEREIGNTY is to ___',c:['ECONOMY','TERRITORY','LANGUAGE','ARMY'],a:1,e:'Hegemony is cultural dominance; sovereignty is territorial authority.'},
+    {q:'FEUDALISM is to LORDS as CAPITALISM is to ___',c:['PRESIDENTS','SERFS','MARKETS','KINGS'],a:2,e:'Feudalism is organized around lords; capitalism around markets.'},
+    {q:'PHOTON is to LIGHT as NEURON is to ___',c:['ELECTRICITY','NERVE SIGNAL','HEAT','SOUND'],a:1,e:'Photons carry light; neurons carry nerve signals.'},
+    {q:'CARBON is to ORGANIC CHEMISTRY as SILICON is to ___',c:['BIOLOGY','SEMICONDUCTORS','MEDICINE','GEOLOGY'],a:1,e:'Carbon is the backbone of organic chemistry; silicon underlies semiconductor technology.'},
+  ],
+  3:[
+    {q:'MENDACIOUS is to TRUTH as RETICENT is to ___',c:['SPEECH','SILENCE','ANGER','WISDOM'],a:0,e:'Mendacious opposes truth; reticent opposes open speech.'},
+    {q:'DIALECTIC is to HEGEL as CATEGORICAL IMPERATIVE is to ___',c:['MARX','NIETZSCHE','KANT','PLATO'],a:2,e:'The dialectic method is Hegel\'s; the categorical imperative is Kant\'s.'},
+    {q:'SYNECDOCHE is to PART-FOR-WHOLE as METONYMY is to ___',c:['WHOLE-FOR-PART','ASSOCIATED CONCEPT','SOUND-ALIKE','OPPOSITE'],a:1,e:'Synecdoche uses a part for the whole; metonymy uses an associated concept.'},
+    {q:'PANOPTICON is to FOUCAULT as ÜBERMENSCH is to ___',c:['MARX','KANT','NIETZSCHE','HEIDEGGER'],a:2,e:'The panopticon concept is Foucault\'s; the Übermensch is Nietzsche\'s.'},
+    {q:'CATHARSIS is to ARISTOTLE as ALIENATION is to ___',c:['PLATO','MARX','FREUD','HEGEL'],a:1,e:'Catharsis was theorized by Aristotle; alienation is central to Marx\'s philosophy.'},
+    {q:'BILDUNGSROMAN is to GROWTH as KÜNSTLERROMAN is to ___',c:['LOVE','ARTIST\'S DEVELOPMENT','DEATH','POLITICS'],a:1,e:'A Bildungsroman traces moral growth; a Künstlerroman traces an artist\'s development.'},
+    {q:'EPISTEME is to KNOWLEDGE as LOGOS is to ___',c:['FEELING','REASON','FAITH','BEAUTY'],a:1,e:'Episteme means knowledge; logos means reason or logic.'},
+    {q:'DEUS EX MACHINA is to RESOLUTION as IN MEDIAS RES is to ___',c:['ENDING','BEGINNING IN THE MIDDLE','CLIMAX','INTRODUCTION'],a:1,e:'Deus ex machina provides sudden resolution; in medias res begins mid-action.'},
+    {q:'SIMULACRA is to BAUDRILLARD as DASEIN is to ___',c:['FOUCAULT','DERRIDA','HEIDEGGER','SARTRE'],a:2,e:'Simulacra is Baudrillard\'s; Dasein (being-there) is Heidegger\'s concept.'},
+    {q:'APOPHENIA is to PATTERNS as PAREIDOLIA is to ___',c:['NUMBERS','FACES IN OBJECTS','COLORS','SOUNDS'],a:1,e:'Apophenia is seeing patterns; pareidolia is seeing faces or figures in objects.'},
+    {q:'ENTROPY is to DISORDER as ENTHALPY is to ___',c:['ORDER','HEAT CONTENT','PRESSURE','VOLUME'],a:1,e:'Entropy measures disorder in a system; enthalpy measures heat content.'},
+    {q:'RHIZOME is to DELEUZE as SPECTACLE is to ___',c:['FOUCAULT','DEBORD','DERRIDA','BAUDRILLARD'],a:1,e:'The rhizome concept is Deleuze\'s; the spectacle is Guy Debord\'s.'},
+    {q:'DEONTOLOGY is to DUTY as CONSEQUENTIALISM is to ___',c:['VIRTUE','OUTCOMES','INTENTION','CHARACTER'],a:1,e:'Deontology judges actions by duty; consequentialism by outcomes.'},
+    {q:'EUKARYOTE is to NUCLEUS as PROKARYOTE is to ___',c:['CELL WALL','NO NUCLEUS','MITOCHONDRIA','DNA'],a:1,e:'Eukaryotes have a nucleus; prokaryotes lack a membrane-bound nucleus.'},
+    {q:'WAVE FUNCTION is to SCHRÖDINGER as UNCERTAINTY PRINCIPLE is to ___',c:['EINSTEIN','BOHR','HEISENBERG','PLANCK'],a:2,e:'The wave function equation is Schrödinger\'s; the uncertainty principle is Heisenberg\'s.'},
+  ],
+  4:[
+    {q:'LOGOCENTRISM is to DERRIDA as ID/EGO/SUPEREGO is to ___',c:['JUNG','ADLER','FREUD','LACAN'],a:2,e:'Logocentrism is Derrida\'s deconstruction target; id/ego/superego is Freud\'s structural model.'},
+    {q:'ENTELECHY is to ARISTOTLE as WILL TO POWER is to ___',c:['PLATO','NIETZSCHE','KANT','HEGEL'],a:1,e:'Entelechy (actualization of potential) is Aristotelian; will to power is Nietzschean.'},
+    {q:'PALIMPSEST is to OVERWRITING as BRICOLAGE is to ___',c:['DESTRUCTION','IMPROVISED ASSEMBLY','LINEAR CREATION','PURE ORIGINATION'],a:1,e:'A palimpsest involves overwriting earlier text; bricolage involves improvised assembly of available materials.'},
+    {q:'RHIZOME is to HORIZONTAL NETWORK as ARBORESCENT is to ___',c:['RANDOM CHAOS','HIERARCHICAL TREE','CIRCULAR LOGIC','FLAT STRUCTURE'],a:1,e:'A rhizome is a non-hierarchical horizontal network; arborescent thought is hierarchical like a tree.'},
+    {q:'NOUMENON is to KANT as PHENOMENON is to ___',c:['HEGEL ONLY','OBSERVABLE REALITY','UNOBSERVABLE THING-IN-ITSELF','PURE REASON'],a:1,e:'Noumenon is Kant\'s thing-in-itself (unknowable); phenomenon is observable reality.'},
+    {q:'APORIA is to DECONSTRUCTION as DIALECTIC is to ___',c:['PHENOMENOLOGY','MARXISM','POSITIVISM','PRAGMATISM'],a:1,e:'Aporia (unresolvable contradiction) is key to deconstruction; dialectic is key to Marxism.'},
+    {q:'STOCHASTIC is to RANDOM PROBABILITY as DETERMINISTIC is to ___',c:['FIXED OUTCOMES','RANDOM CHAOS','UNCERTAIN STATES','QUANTUM SUPERPOSITION'],a:0,e:'Stochastic systems involve random probability; deterministic systems have fixed, predictable outcomes.'},
+    {q:'HETERODIEGETIC is to OUTSIDE THE STORY as HOMODIEGETIC is to ___',c:['MULTIPLE NARRATORS','INSIDE THE STORY','UNRELIABLE NARRATOR','NO NARRATOR'],a:1,e:'A heterodiegetic narrator is outside the story world; homodiegetic narrators are inside it.'},
+    {q:'NUCLEOPHILE is to ELECTRON DONOR as ELECTROPHILE is to ___',c:['ELECTRON DONOR','ELECTRON ACCEPTOR','PROTON DONOR','NEUTRON CARRIER'],a:1,e:'A nucleophile donates electrons; an electrophile accepts electrons in chemical reactions.'},
+    {q:'ENTHALPY is to HEAT CONTENT as GIBBS FREE ENERGY is to ___',c:['RANDOM MOTION','SPONTANEITY OF REACTION','ELECTRICAL CHARGE','MASS DEFECT'],a:1,e:'Enthalpy measures heat content; Gibbs free energy determines whether a reaction occurs spontaneously.'},
+    {q:'SEMIOSIS is to SIGN PROCESSES as HERMENEUTICS is to ___',c:['SIGN CREATION','INTERPRETATION OF TEXTS','MATHEMATICAL PROOFS','BIOLOGICAL SIGNALS'],a:1,e:'Semiosis is the process of sign-making/meaning; hermeneutics is the theory of text interpretation.'},
+    {q:'QUANTUM ENTANGLEMENT is to CORRELATED STATES as SUPERPOSITION is to ___',c:['COLLAPSED CERTAINTY','SIMULTANEOUS MULTIPLE STATES','ENTANGLED PARTICLES','WAVE INTERFERENCE'],a:1,e:'Entanglement links particles in correlated states; superposition means existing in multiple states simultaneously.'},
+    {q:'TELOS is to PURPOSE as ARCHE is to ___',c:['ENDING','ORIGIN/FIRST PRINCIPLE','MIDDLE','CHAOS'],a:1,e:'Telos means end purpose; arche means the original first principle or origin.'},
+    {q:'GEOSYNCHRONOUS is to PERIOD MATCHING EARTH as GEOSTATIONARY is to ___',c:['ANY ORBITAL PERIOD','FIXED POSITION ABOVE EQUATOR','POLAR ORBIT','ELLIPTICAL PATH'],a:1,e:'Geosynchronous matches Earth\'s rotation period; geostationary is geosynchronous AND fixed above the equator.'},
+    {q:'CHIASMUS is to REVERSED STRUCTURE as ANAPHORA is to ___',c:['REPEATED ENDING','REPEATED BEGINNING','REVERSED MEANING','OMITTED WORDS'],a:1,e:'Chiasmus reverses grammatical structure; anaphora repeats words at the beginning of successive clauses.'},
+  ]
+};
+
+// SCRAMBLE — 5 levels
+const SCRAMBLE = {
+  0:[
+    {w:'CAT',h:'A furry household pet',cat:'Animals'},{w:'DOG',h:'Man\'s best friend',cat:'Animals'},
+    {w:'SUN',h:'It shines in the sky',cat:'Nature'},{w:'RED',h:'Color of fire',cat:'Colors'},
+    {w:'RUN',h:'Move quickly on foot',cat:'Verbs'},{w:'HOP',h:'Jump on one foot',cat:'Verbs'},
+    {w:'MAP',h:'Shows places and directions',cat:'Objects'},{w:'CUP',h:'You drink from this',cat:'Objects'},
+    {w:'PIG',h:'A farm animal that oinks',cat:'Animals'},{w:'FLY',h:'Move through the air',cat:'Verbs'},
+    {w:'SKY',h:'What is above you',cat:'Nature'},{w:'BEE',h:'It makes honey',cat:'Animals'},
+    {w:'ANT',h:'Tiny insect in colonies',cat:'Animals'},{w:'OWL',h:'A nocturnal bird',cat:'Animals'},
+    {w:'FOX',h:'A clever wild animal',cat:'Animals'},{w:'HEN',h:'A female chicken',cat:'Animals'},
+    {w:'JAM',h:'A fruit spread for bread',cat:'Food'},{w:'LOG',h:'A piece of cut wood',cat:'Nature'},
+    {w:'MUD',h:'Wet dirty earth',cat:'Nature'},{w:'NET',h:'A mesh for catching things',cat:'Objects'},
+    {w:'POT',h:'Used for cooking',cat:'Objects'},{w:'YAM',h:'A type of sweet potato',cat:'Food'},
+    {w:'BUD',h:'A flower before it opens',cat:'Nature'},{w:'FAN',h:'Blows cool air',cat:'Objects'},
+    {w:'GEM',h:'A precious stone',cat:'Objects'},{w:'HAM',h:'Cured pork meat',cat:'Food'},
+    {w:'ICE',h:'Frozen water',cat:'Nature'},{w:'JET',h:'A fast aircraft',cat:'Transport'},
+    {w:'KIT',h:'A set of tools or items',cat:'Objects'},{w:'LAP',h:'The flat area on your thighs when sitting',cat:'Body'},
+  ],
+  1:[
+    {w:'BRAVE',h:'Having courage',cat:'Adjectives'},{w:'GHOST',h:'A spooky apparition',cat:'Nouns'},
+    {w:'FLAME',h:'The visible part of fire',cat:'Nature'},{w:'STORM',h:'Bad weather with rain and wind',cat:'Weather'},
+    {w:'BENCH',h:'An outdoor seat',cat:'Objects'},{w:'CLOWN',h:'A circus performer',cat:'People'},
+    {w:'DRIFT',h:'To float slowly along',cat:'Verbs'},{w:'EAGLE',h:'A large bird of prey',cat:'Animals'},
+    {w:'FABLE',h:'A short story with a moral',cat:'Literature'},{w:'GROAN',h:'A sound of pain',cat:'Sounds'},
+    {w:'HEDGE',h:'A row of trimmed bushes',cat:'Nature'},{w:'JOKER',h:'Someone who plays tricks',cat:'People'},
+    {w:'LEVER',h:'A simple machine for lifting',cat:'Science'},{w:'MAPLE',h:'A tree known for its syrup',cat:'Nature'},
+    {w:'NOBLE',h:'Of high moral character',cat:'Adjectives'},{w:'OTTER',h:'A playful water mammal',cat:'Animals'},
+    {w:'QUILT',h:'A warm bed covering',cat:'Objects'},{w:'RAVEN',h:'A large black bird',cat:'Animals'},
+    {w:'TALON',h:'A bird\'s sharp claw',cat:'Nature'},{w:'WALTZ',h:'A ballroom dance',cat:'Dance'},
+    {w:'BLUNT',h:'Not sharp; also very direct',cat:'Adjectives'},{w:'CRISP',h:'Dry and brittle',cat:'Adjectives'},
+    {w:'DWARF',h:'A very small person or creature',cat:'Nouns'},{w:'FLOSS',h:'Used to clean between teeth',cat:'Health'},
+    {w:'GROVE',h:'A small group of trees',cat:'Nature'},{w:'HINGE',h:'A joint for a door or lid',cat:'Objects'},
+    {w:'INLET',h:'A narrow body of water',cat:'Geography'},{w:'KNEEL',h:'To go down on one knee',cat:'Verbs'},
+    {w:'LUSTY',h:'Healthy and full of vigor',cat:'Adjectives'},{w:'MAXIM',h:'A general truth or saying',cat:'Literature'},
+  ],
+  2:[
+    {w:'RHYTHM',h:'A strong regular pattern of sound',cat:'Music'},{w:'SPHINX',h:'A mythological creature',cat:'Mythology'},
+    {w:'NYMPH',h:'A mythological spirit of nature',cat:'Mythology'},{w:'TRYST',h:'A secret romantic meeting',cat:'Romance'},
+    {w:'GLYPH',h:'A carved or written symbol',cat:'Art'},{w:'CRYPT',h:'An underground vault or tomb',cat:'Architecture'},
+    {w:'BRUNT',h:'The main force or impact',cat:'Nouns'},{w:'CLEFT',h:'A narrow crack or opening',cat:'Nature'},
+    {w:'EXPEL',h:'To force someone out',cat:'Verbs'},{w:'HELIX',h:'A spiral or coiled shape',cat:'Science'},
+    {w:'IRKED',h:'Annoyed or irritated',cat:'Emotions'},{w:'JOIST',h:'A horizontal structural beam',cat:'Architecture'},
+    {w:'KNACK',h:'A special skill or talent',cat:'Nouns'},{w:'NEXUS',h:'A central connection or link',cat:'Nouns'},
+    {w:'OPTIC',h:'Relating to eyes or light',cat:'Science'},{w:'PSALM',h:'A sacred song or poem',cat:'Religion'},
+    {w:'QUIRK',h:'An unusual personal habit',cat:'Nouns'},{w:'RIVET',h:'A metal fastener; also to grip attention',cat:'Objects'},
+    {w:'SQUAT',h:'To crouch low to the ground',cat:'Verbs'},{w:'TOXIN',h:'A poisonous substance',cat:'Science'},
+    {w:'UMBRA',h:'The darkest part of a shadow',cat:'Science'},{w:'VAPOR',h:'A substance in gas form',cat:'Science'},
+    {w:'WHIRL',h:'To spin around rapidly',cat:'Verbs'},{w:'YEARN',h:'To have an intense longing',cat:'Emotions'},
+    {w:'ZILCH',h:'Nothing at all; zero',cat:'Nouns'},{w:'BLAZE',h:'A very bright and strong fire',cat:'Nature'},
+    {w:'CHASM',h:'A deep crack in the earth',cat:'Geography'},{w:'DEPOT',h:'A storage or transit center',cat:'Nouns'},
+    {w:'EMBER',h:'A small glowing piece of coal',cat:'Nature'},{w:'FRAIL',h:'Weak and delicate',cat:'Adjectives'},
+  ],
+  3:[
+    {w:'EPHEMERAL',h:'Lasting only a very short time',cat:'Adjectives'},{w:'LABYRINTH',h:'A complex and confusing maze',cat:'Nouns'},
+    {w:'MELANCHOLY',h:'A feeling of deep sadness',cat:'Emotions'},{w:'OSCILLATE',h:'To swing back and forth regularly',cat:'Science'},
+    {w:'QUANDARY',h:'A state of uncertainty or confusion',cat:'Nouns'},{w:'RAPTURE',h:'A feeling of intense joy or delight',cat:'Emotions'},
+    {w:'SKEPTIC',h:'Someone who questions or doubts',cat:'Philosophy'},{w:'TANGENT',h:'A line touching a curve at one point',cat:'Math'},
+    {w:'UMBRAGE',h:'Offense or annoyance taken at something',cat:'Nouns'},{w:'VEXATION',h:'The state of being annoyed',cat:'Emotions'},
+    {w:'WISTFUL',h:'Having a feeling of yearning',cat:'Adjectives'},{w:'ZEALOUS',h:'Having great energy for a cause',cat:'Adjectives'},
+    {w:'ABSCOND',h:'To leave suddenly and secretly',cat:'Verbs'},{w:'BEGUILE',h:'To charm or enchant someone',cat:'Verbs'},
+    {w:'DEVIANT',h:'Departing from what is considered normal',cat:'Adjectives'},{w:'FACETIOUS',h:'Treating serious issues with inappropriate humor',cat:'Adjectives'},
+    {w:'GARRULOUS',h:'Excessively talkative about trivial things',cat:'Adjectives'},{w:'HEGEMONY',h:'Leadership or dominance over others',cat:'Politics'},
+    {w:'IMPETUOUS',h:'Acting quickly without thinking first',cat:'Adjectives'},{w:'KINETIC',h:'Relating to or produced by motion',cat:'Science'},
+    {w:'MENDACIOUS',h:'Not telling the truth; lying',cat:'Adjectives'},{w:'NEBULOUS',h:'Unclear and vague in form or nature',cat:'Adjectives'},
+    {w:'OBLIVION',h:'The state of being completely forgotten',cat:'Nouns'},{w:'PETULANT',h:'Childishly sulky and irritable',cat:'Adjectives'},
+    {w:'QUERULOUS',h:'Complaining in a whining manner',cat:'Adjectives'},{w:'RESILIENT',h:'Recovering quickly from difficulties',cat:'Adjectives'},
+    {w:'SARDONIC',h:'Grimly mocking or cynical',cat:'Adjectives'},{w:'TENACIOUS',h:'Very determined and persistent',cat:'Adjectives'},
+    {w:'UNCTUOUS',h:'Excessively flattering and insincere',cat:'Adjectives'},{w:'VERBOSE',h:'Using more words than needed',cat:'Adjectives'},
+  ],
+  4:[
+    {w:'SOLIPSISM',h:'Belief that only one\'s own mind exists',cat:'Philosophy'},
+    {w:'PANEGYRIC',h:'A public speech of elaborate praise',cat:'Literature'},
+    {w:'PERSPICACIOUS',h:'Having a ready insight into things',cat:'Adjectives'},
+    {w:'BILDUNGSROMAN',h:'A novel about a character\'s moral growth',cat:'Literature'},
+    {w:'WELTANSCHAUUNG',h:'A comprehensive worldview or philosophy of life',cat:'Philosophy'},
+    {w:'DEFENESTRATION',h:'The act of throwing someone out of a window',cat:'Nouns'},
+    {w:'HERMENEUTICS',h:'The theory and methodology of interpretation',cat:'Philosophy'},
+    {w:'SIMULACRUM',h:'An image or representation of something',cat:'Philosophy'},
+    {w:'APOPHENIA',h:'Perceiving connections between unrelated things',cat:'Psychology'},
+    {w:'SIBILANT',h:'Making a hissing sound like the letter S',cat:'Linguistics'},
+    {w:'NUMINOUS',h:'Having a strong spiritual or religious quality',cat:'Adjectives'},
+    {w:'PALIMPSEST',h:'A manuscript where old writing shows through new',cat:'Literature'},
+    {w:'INELUCTABLE',h:'Unable to be resisted or avoided',cat:'Adjectives'},
+    {w:'RECONDITE',h:'Not known by many people; obscure',cat:'Adjectives'},
+    {w:'VELLEITY',h:'A wish not strong enough to motivate action',cat:'Nouns'},
+    {w:'SYCOPHANT',h:'A person who uses flattery to gain favor',cat:'Nouns'},
+    {w:'LOGOCENTRISM',h:'Privileging speech and reason over other values',cat:'Philosophy'},
+    {w:'TAUTOLOGY',h:'Saying the same thing twice in different words',cat:'Linguistics'},
+    {w:'ZEITGEIST',h:'The defining spirit of a particular era',cat:'Philosophy'},
+    {w:'CONCATENATE',h:'To link things together in a series',cat:'Verbs'},
+    {w:'EQUIVOCATE',h:'To use ambiguous language to conceal truth',cat:'Verbs'},
+    {w:'PERIPATETIC',h:'Traveling from place to place; itinerant',cat:'Adjectives'},
+    {w:'MELLIFLUOUS',h:'Sweet or musical; pleasant to hear',cat:'Adjectives'},
+    {w:'PERSPICUOUS',h:'Clearly expressed and easily understood',cat:'Adjectives'},
+    {w:'LOQUACIOUS',h:'Tending to talk a great deal',cat:'Adjectives'},
+    {w:'MAGNANIMOUS',h:'Generous or forgiving, especially to rivals',cat:'Adjectives'},
+    {w:'OBFUSCATE',h:'To make confusing or unclear',cat:'Verbs'},
+    {w:'PUSILLANIMOUS',h:'Showing a lack of courage or determination',cat:'Adjectives'},
+    {w:'SESQUIPEDALIAN',h:'Of or pertaining to long words',cat:'Adjectives'},
+    {w:'TURPITUDE',h:'Wickedness and moral depravity',cat:'Nouns'},
+  ]
+};
+
+// PYRAMID PUZZLES — 5 levels
+const PYRAMID = {
+  0:[
+    {words:['a','at','cat','cats','carts'],clues:['An article (a word)','Preposition meaning location','A furry household pet','More than one cat','Shopping trolley items']},
+    {words:['I','in','bin','bind','binds'],clues:['Pronoun for self','Inside something','A rubbish container','To tie together','Third person singular of bind']},
+    {words:['a','an','can','scan','scant'],clues:['An article','Indefinite article','A tin container','To look over quickly','Barely sufficient amount']},
+    {words:['I','it','bit','bits','bites'],clues:['Pronoun for self','Pronoun for a thing','A small piece','Small pieces plural','Uses teeth on something']},
+    {words:['a','at','tan','rant','grant'],clues:['An article','Preposition','A brownish skin color','To speak angrily','To give or allow officially']},
+    {words:['a','as','has','cash','chaps'],clues:['An article','Comparison word','To possess','Paper money','Men (informal)']},
+    {words:['a','am','map','ramp','tramp'],clues:['An article','To be — first person','A chart of an area','A sloped surface','To walk heavily']},
+    {words:['I','is','sit','spit','split'],clues:['Pronoun for self','To be','To rest on a chair','To eject saliva','To divide into parts']},
+    {words:['a','at','hat','that','haste'],clues:['An article','Preposition','A head covering','Demonstrative pronoun','Urgency; speed']},
+    {words:['I','if','fig','gift','gifts'],clues:['Pronoun for self','Conditional word','A small sweet fruit','A present','Multiple presents']},
+  ],
+  1:[
+    {words:['an','ran','rain','grain','grains'],clues:['Indefinite article','Past tense of run','Water falling from clouds','A cereal crop','Multiple cereal crops']},
+    {words:['on','one','none','loner','loaner'],clues:['Preposition','A single number','Not any','A solitary person','Something borrowed temporarily']},
+    {words:['at','tar','star','stare','tears'],clues:['Preposition','A sticky black substance','A celestial body','To gaze at something','Drops from crying']},
+    {words:['as','say','rays','spray','strays'],clues:['Comparison word','To speak or utter','Beams of light','To mist with liquid','Wanders off the path']},
+    {words:['on','ton','tone','stone','notes'],clues:['Preposition','A unit of weight','A sound or shade','A rock','Musical symbols']},
+    {words:['up','cup','puck','pluck','clumps'],clues:['Direction','A drinking vessel','Hockey disk','To pull out firmly','Clusters of things']},
+    {words:['to','top','stop','sport','ports'],clues:['Preposition','Peak or lid','To halt','A physical game','Places where ships dock']},
+    {words:['or','for','fork','forks','frock'],clues:['Conjunction','Preposition','An eating utensil','Multiple utensils','A woman\'s dress']},
+    {words:['be','bet','best','belts','blest'],clues:['To exist','A wager','Highest quality','Leather straps','Fortunate (poetic)']},
+    {words:['in','ion','coin','coins','sonic'],clues:['Preposition','A charged particle','A round metal currency','Multiple coins','Relating to sound waves']},
+  ],
+  2:[
+    {words:['at','tar','tare','stare','steers'],clues:['Preposition','Sticky black substance','A weed plant','To gaze fixedly','Guides or navigates']},
+    {words:['is','sir','sire','spire','stripe'],clues:['To be','A respectful title','To father offspring','A pointed tower','A colored band']},
+    {words:['an','and','band','bland','brands'],clues:['Article','Conjunction','A musical group','Without flavor','Trademarks or logos']},
+    {words:['at','art','cart','craft','crafts'],clues:['Preposition','Creative work','A wheeled vehicle','Skilled handiwork','Multiple skilled arts']},
+    {words:['in','inn','wine','wince','winced'],clues:['Preposition','A lodging place','An alcoholic drink','To flinch with pain','Past tense of wince']},
+    {words:['as','has','lash','clash','clamps'],clues:['Comparison','Possesses','A whip stroke','To strike together noisily','Gripping devices']},
+    {words:['up','pun','rung','prune','prunes'],clues:['Direction','A wordplay joke','A step on a ladder','To trim a plant','Multiple dried plums']},
+    {words:['an','ran','rank','frank','flanks'],clues:['Article','Past tense of run','A position or title','Open and honest','The sides of something']},
+    {words:['it','tip','trip','strip','strips'],clues:['Pronoun','The pointed end','A journey','A narrow piece','Multiple narrow pieces']},
+    {words:['on','nor','corn','scorn','corns'],clues:['Preposition','Neither-nor conjunction','A grain crop','To show contempt','Foot calluses or grain']},
+  ],
+  3:[
+    {words:['at','tar','tare','irate','pirate'],clues:['Preposition','Sticky black substance','A weed','Angry and furious','A seafaring robber']},
+    {words:['as','sea','seal','deals','ideals'],clues:['Comparison','The ocean','An aquatic mammal','Transactions','Principles or standards']},
+    {words:['in','gin','ring','reign','resign'],clues:['Preposition','A spirit drink','A circular band','Royal rule','To quit a position']},
+    {words:['at','rate','trace','recast','scatter'],clues:['Preposition','A proportion or speed','To follow a path','To reorganize','To spread randomly']},
+    {words:['as','base','blase','tables','stables'],clues:['Comparison','A foundation','Unimpressed or bored','Furniture pieces','Horse housing']},
+    {words:['an','and','band','bland','blanks'],clues:['Article','Conjunction','A musical group','Without flavor','Empty spaces or cartridges']},
+    {words:['in','kin','rink','brink','brinks'],clues:['Preposition','Family relatives','An ice skating area','The edge of something','Multiple edges']},
+    {words:['on','son','ones','tones','stones'],clues:['Preposition','Male offspring','Numbers plural','Sound shades','Rocks plural']},
+    {words:['it','tie','site','mites','emits'],clues:['Pronoun','A necktie','A location','Tiny insects','Sends out signals']},
+    {words:['be','bee','beer','sheer','sphere'],clues:['To exist','A honey-making insect','An alcoholic drink','Pure or very steep','A round 3D shape']},
+  ],
+  4:[
+    {words:['at','sat','mast','smart','stream'],clues:['Preposition','Past tense of sit','A tall ship pole','Intelligent or to sting','A flow of water']},
+    {words:['in','sin','spin','spine','spinet'],clues:['Preposition','A wrongful act','To rotate rapidly','The backbone','A small keyboard instrument']},
+    {words:['as','has','bash','brash','brasher'],clues:['Comparison','Possesses','A lively party','Bold and self-assertive','More bold than']},
+    {words:['at','ate','late','slate','plates'],clues:['Preposition','Past tense of eat','Not on time','A flat grey rock','Flat dishes plural']},
+    {words:['an','ban','bane','crane','rance'],clues:['Article','To prohibit','A cause of misery','A large lifting machine','A French geographic region']},
+    {words:['on','one','tone','ozone','frozen'],clues:['Preposition','A single unit','A sound or shade','A protective gas layer','Solidified by cold']},
+    {words:['it','sit','spit','spite','stripe'],clues:['Pronoun','To rest on a chair','To eject saliva','Malicious desire to hurt','A colored band']},
+    {words:['is','his','this','exist','sexist'],clues:['To be','Possessive pronoun','Demonstrative','To have real being','Discriminating by sex']},
+    {words:['at','eat','teal','steal','stales'],clues:['Preposition','To consume food','A blue-green color','To take without permission','Becomes stale plural']},
+    {words:['a','an','rant','grant','granter'],clues:['Article','Indefinite article','To speak angrily','To give officially','One who grants']},
+  ]
+};
+
+// LATERAL THINKING — 5 levels
+const LATERAL = {
+  0:[
+    {t:'The Empty Room',s:'A man walks into a completely empty room. When he leaves, something is in the room that was not there before. What is it?',sol:'His footprints in the dust on the floor.',y:['foot','print','shadow','step','trace','dust','mark','track'],n:['chair','table','furniture','box','window','object']},
+    {t:'The Missing Coin',s:'A boy dropped a coin in a room with no windows or drains. He could not find it, though it never left the room. Why?',sol:'The coin landed in a thick carpet and was hidden beneath its pile.',y:['carpet','rug','floor','soft','beneath','under','hide','sink','pile'],n:['window','drain','hole','flew','stolen','vanished','magic']},
+    {t:'The Wet Dog',s:'A man\'s dog gets completely soaked, yet not a single hair on the dog is wet. How is this possible?',sol:'The dog is a hairless breed — it has no hair at all.',y:['hair','fur','bald','naked','breed','skin','no hair','hairless'],n:['umbrella','inside','dry','towel','magic','imaginary']},
+    {t:'The Same Birthday',s:'Two people are born on the same day of the same year to the same mother, but they are not twins. How?',sol:'They are two of a set of triplets (or other higher multiples).',y:['triplet','triple','three','multiple','sibling','more than two','quadruplet'],n:['twin','adopted','time zone','mix-up']},
+    {t:'The Shiny Floor',s:'A woman mops a floor until it is perfectly clean. Ten minutes later the floor is dirty again, but nobody walked on it. Why?',sol:'The ceiling was dirty — water was dripping down from it onto the clean floor.',y:['ceiling','drip','above','roof','leak','water','drop','fall'],n:['door','window','outside','magic','ghost','invisible person']},
+  ],
+  1:[
+    {t:'The Telephone',s:'A woman receives a phone call at 3am. The caller says nothing. She listens for one minute, then hangs up — feeling completely happy and safe. Why?',sol:'The call was a pre-arranged signal from her husband to confirm he arrived home safely.',y:['signal','code','husband','safe','agreement','plan','expect','arranged','confirmation'],n:['stranger','police','threaten','scare','robbery','danger','unknown']},
+    {t:'The Man in the Bar',s:'A man walks into a bar and asks for a glass of water. The bartender pulls out a gun and points it at him. The man says "Thank you" and leaves. What happened?',sol:'The man had hiccups. The gun scared him and cured them. He needed the water for hiccups.',y:['hiccup','scare','fright','cure','startle','shock','scared'],n:['robbery','thirsty','drink','alcohol','friend','angry','threat']},
+    {t:'The Surgeon',s:'A surgeon refused to operate on a patient saying "I cannot operate — this is my son." The patient\'s father, who was sitting nearby, nodded in agreement. Who is the surgeon?',sol:'The surgeon is the boy\'s mother. The father nodded because the surgeon (his wife) is correct.',y:['mother','woman','female','parent','mom','mum','wife'],n:['uncle','brother','cousin','twin','clone','robot','stranger']},
+    {t:'The Elevator',s:'Every morning a man takes the elevator to the 10th floor and walks up 4 flights of stairs. In the evening he always takes the elevator down from the 14th floor. Why?',sol:'The man is too short to reach the button for the 14th floor. In the evenings others are in the lift to press it for him.',y:['short','reach','button','height','small','press','floor'],n:['lazy','exercise','broken','afraid','electricity','rules']},
+    {t:'The Dead Man',s:'A man is found dead in a field. He is lying face down next to a pack. There are no footprints anywhere around him. What happened?',sol:'He jumped from an airplane — his parachute failed to open. The "pack" is the failed parachute.',y:['parachute','plane','jump','sky','fall','aircraft','drop','failed','open'],n:['murder','animal','lightning','illness','vanish','magic']},
+  ],
+  2:[
+    {t:'The Deadly Party',s:'A woman attended a party and met a man she had never spoken to. She immediately knew he had killed her twin sister. How did she know?',sol:'He was wearing her twin sister\'s distinctive piece of jewelry — something only her sister owned.',y:['jewelry','necklace','ring','locket','wearing','recognize','gift','possession','item','belong'],n:['magic','dream','psychic','confession','guilty look','ESP']},
+    {t:'The Chess Match',s:'Two men play five games of chess. Each man wins the same number of games, with no draws or ties. How is this possible?',sol:'They are not playing each other — they each play against different opponents.',y:['different','opponent','separate','other people','not each other','other players','other games'],n:['cheat','magic','draw','tie','computer','online','same game']},
+    {t:'Anthony and Cleopatra',s:'Anthony and Cleopatra are found dead on the floor of a sealed room. There is broken glass nearby and some water. No crime was committed. What happened?',sol:'Anthony and Cleopatra are goldfish. Their bowl fell off a table and shattered.',y:['fish','goldfish','bowl','aquarium','pet','water','glass','tank'],n:['people','humans','poison','murder','suicide','roman','egypt','historical figures']},
+    {t:'The Locked Room',s:'A detective finds a man dead in a locked room. There is a puddle of water near the body and broken glass. The window is sealed from the inside.',sol:'The man was killed by an icicle, which melted. The broken glass is a cup that fell over in the struggle.',y:['ice','melt','icicle','weapon','disappear','frozen','cold','thaw','dissolve'],n:['gun','knife','poison','rope','outside','accomplice','magic']},
+    {t:'The Newspaper',s:'A woman proves her identity to a complete stranger using only a newspaper. The stranger is fully convinced. How?',sol:'She points to her photograph in the newspaper — she is a famous public figure or is featured in a news story.',y:['photo','photograph','picture','famous','celebrity','article','printed','image','face','news story'],n:['story','read','date','headline','magic','birth certificate','ID','document']},
+  ],
+  3:[
+    {t:'The Paradox of the Heap',s:'One grain of sand is not a heap. Adding one grain to a non-heap never creates a heap. Yet billions of grains clearly form a heap. How can this be?',sol:'This is the Sorites Paradox — language and categories are inherently vague; there is no precise boundary.',y:['vague','language','philosophy','paradox','sorites','boundary','gradient','fuzzy','concept','definition','logic'],n:['trick','magic','wrong','false','calculation error','math','just count']},
+    {t:'The Perfect Memory Man',s:'A man with a perfect photographic memory cannot remember what he had for breakfast today, even though he definitely ate it.',sol:'He was born blind — his "photographic memory" is auditory/tactile. He cannot form visual memories.',y:['blind','visual','sight','see','photographic','auditory','tactile','born','senses','perception'],n:['alzheimer','injury','drug','distracted','too busy','lying']},
+    {t:'The Counterfeit',s:'A man buys a $30 item with a counterfeit $100 bill. He gets $70 change. The shopkeeper discovers it is fake. How much did the shopkeeper lose?',sol:'The shopkeeper lost $100 in real value: $30 goods + $70 real change. The counterfeiter gained everything.',y:['shopkeeper','store','merchant','loss','100','goods','real','change','genuine','actual','total'],n:['customer','bank','middle','split','government','police','nothing']},
+    {t:'The Trolley Problem',s:'Five people are tied to one track, one person to another. You can pull a lever to divert the trolley. Whether you act or not, you are blamed. Why?',sol:'This illustrates the utilitarian vs. deontological dilemma — action and inaction both carry moral weight.',y:['ethics','moral','philosophy','utilitarian','deontological','duty','consequence','dilemma','kant','mill','blame'],n:['physics','math','mechanical','legal','simple','physics','obvious']},
+    {t:'The Infinite Library',s:'In a library containing every possible book, a librarian cannot find the catalogue of all catalogues that do not list themselves. Why?',sol:'This is Russell\'s Paradox. Such a catalogue would have to include itself (contradiction) or not (contradiction). Self-reference breaks classical logic.',y:['russell','paradox','self-reference','catalogue','logic','contradiction','set theory','list','include','exclude','itself'],n:['lost','misplaced','computer','wrong','simple mistake','misfiled']},
+  ],
+  4:[
+    {t:'Schrödinger\'s Question',s:'A physicist is described as both alive and dead simultaneously, and this is not metaphor. Under what real theoretical framework is this possible?',sol:'Quantum superposition — before a quantum state is "observed" or measured, a system exists in all possible states simultaneously, as in Schrödinger\'s thought experiment.',y:['quantum','superposition','wave function','observe','measure','collapse','state','uncertainty','schrodinger'],n:['metaphor','illness','fiction','coma','philosophical','trick','paralysis']},
+    {t:'The Ship of Theseus',s:'A ship has every plank replaced one by one over years. At the end, not one original part remains. The old parts were used to build a second ship. Which is the real Ship of Theseus?',sol:'This is the classical identity paradox — both ships have a claim, exposing that identity may depend on continuity of matter, form, or function rather than any single criterion.',y:['identity','continuity','original','material','form','function','paradox','both','neither','philosophy','same'],n:['neither is real','the second one','wood','the museum','easy answer']},
+    {t:'The Bootstrap Paradox',s:'A time traveler goes back in time and gives Beethoven his symphonies. Beethoven publishes them as his own work. Who composed the symphonies?',sol:'The bootstrap paradox — the information has no origin. It exists in a closed causal loop with no original creator.',y:['paradox','loop','causal','origin','bootstrap','circular','time travel','create','no origin','closed loop'],n:['beethoven','traveler','both','neither','stolen','copied']},
+    {t:'The Hard Problem',s:'We understand exactly how the brain processes color — the wavelengths, the neurons, all of it. Yet we cannot explain why there is a subjective experience of "red." Why not?',sol:'This is Chalmers\' Hard Problem of Consciousness — explaining qualia (subjective experience) remains outside current scientific or philosophical frameworks.',y:['consciousness','qualia','subjective','experience','chalmers','hard problem','explain','feel','why','perception'],n:['brain','neuron','easy','wavelength','science can','ignorance','we just don\'t know yet']},
+    {t:'The Omnipotence Paradox',s:'Can an omnipotent being create a stone so heavy that even it cannot lift it? If yes, it cannot lift it. If no, there is something it cannot create. What does this reveal?',sol:'It reveals a logical contradiction within the concept of absolute omnipotence — power that encompasses logical impossibilities leads to paradox, prompting philosophers to redefine omnipotence as "power over all logically possible things."',y:['omnipotence','paradox','logic','contradiction','impossible','god','power','redefine','logical','limits'],n:['stone','heavy','yes','no','simple','weight','physics']},
+  ]
+};
+
+// CROSSWORD PUZZLES — 5 levels across English, Science, Math
+const CROSSWORDS = {
+  0:{ // Starter
+    title:'Starter Crossword — Basic English & Science',
+    grid:[
+      [1,'C','A','T',0,2,'D','O','G'],
+      [0,'A',0,'R',0,0,'A',0,0],
+      [3,'P','E','N',0,4,'R','E','D'],
+      [0,'S',0,0,0,0,'K',0,0],
+      [5,'S','U','N',0,6,'F','I','S','H'],
+    ],
+    across:[
+      {n:1,clue:'A furry pet that meows',ans:'CAT'},
+      {n:2,clue:'A pet that barks',ans:'DOG'},
+      {n:3,clue:'Used for writing',ans:'PEN'},
+      {n:4,clue:'The color of fire',ans:'RED'},
+      {n:5,clue:'Our star in the solar system',ans:'SUN'},
+      {n:6,clue:'A water-breathing animal',ans:'FISH'},
+    ],
+    down:[
+      {n:1,clue:'Caps (clothing)',ans:'CAPS'},
+      {n:2,clue:'Dark — opposite of light',ans:'DARK'},
+      {n:3,clue:'Pens (writing tools)',ans:'PENS'},
+    ]
+  },
+  1:{ // Explorer
+    title:'Explorer Crossword — English & Life Science',
+    grid:[
+      [1,'P','L','A','N','T',0,0,0],
+      [0,'H',0,0,0,0,0,0,0],
+      [2,'O','C','E','A','N',0,0,0],
+      [0,'T',0,0,0,0,0,0,0],
+      [3,'O','X','Y','G','E','N',0,0],
+      [0,'N',0,0,0,0,0,0,0],
+      [4,'S','T','E','M',0,0,0,0],
+    ],
+    across:[
+      {n:1,clue:'A living thing that makes food from sunlight',ans:'PLANT'},
+      {n:2,clue:'The largest body of salt water on Earth',ans:'OCEAN'},
+      {n:3,clue:'The gas we breathe in to survive',ans:'OXYGEN'},
+      {n:4,clue:'The part of a plant that supports leaves',ans:'STEM'},
+    ],
+    down:[
+      {n:1,clue:'The process by which plants make food from sunlight',ans:'PHOTON'},
+    ]
+  },
+  2:{ // Challenger
+    title:'Challenger Crossword — Grammar, Physics & Math',
+    grid:[
+      [1,'N','O','U','N',0,0,0,0,0],
+      [0,'0',0,0,0,0,0,0,0,0],
+      [2,'F','R','A','C','T','I','O','N',0],
+      [0,'R',0,0,0,0,0,0,0,0],
+      [3,'C','E','L','L',0,4,'G','R','A','V','I','T','Y'],
+      [0,'E',0,0,0,0,0,0,0,0,0,0,0,0],
+    ],
+    across:[
+      {n:1,clue:'A word that names a person, place, or thing',ans:'NOUN'},
+      {n:2,clue:'A number representing part of a whole (e.g. 1/2)',ans:'FRACTION'},
+      {n:3,clue:'The basic unit of life',ans:'CELL'},
+      {n:4,clue:'The force that attracts objects toward each other',ans:'GRAVITY'},
+    ],
+    down:[
+      {n:1,clue:'Lacking in quantity; not enough',ans:'SCARCE'},
+    ]
+  },
+  3:{ // Advanced
+    title:'Advanced Crossword — Literature, Chemistry & Algebra',
+    grid:[
+      [1,'M','E','T','A','P','H','O','R',0,0,0,0,0],
+      [0,'0',0,0,0,0,0,0,0,0,0,0,0,0],
+      [2,'E','L','E','M','E','N','T',0,0,0,0,0,0],
+      [0,'N',0,0,0,0,0,0,0,0,0,0,0,0],
+      [3,'T','H','E','S','I','S',0,4,'P','O','L','Y','G','O','N'],
+      [0,'O',0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+      [5,'R','E','A','G','E','N','T',0,0,0,0,0,0,0,0],
+    ],
+    across:[
+      {n:1,clue:'A figure of speech comparing two unlike things directly',ans:'METAPHOR'},
+      {n:2,clue:'A pure substance that cannot be broken down further by chemistry',ans:'ELEMENT'},
+      {n:3,clue:'A statement or theory put forward as a premise to be proved',ans:'THESIS'},
+      {n:4,clue:'A closed plane figure with three or more straight sides',ans:'POLYGON'},
+      {n:5,clue:'A substance that takes part in and is altered by a chemical reaction',ans:'REAGENT'},
+    ],
+    down:[
+      {n:1,clue:'Mental calmness and composure, especially in difficult situations',ans:'MENTOR'},
+    ]
+  },
+  4:{ // Expert
+    title:'Expert Crossword — Philosophy, Calculus & Literary Theory',
+    grid:[
+      [1,'E','P','I','S','T','E','M','E',0,0,0,0,0,0],
+      [0,'0',0,0,0,0,0,0,0,0,0,0,0,0,0],
+      [2,'D','E','R','I','V','A','T','I','V','E',0,0,0,0],
+      [0,'C',0,0,0,0,0,0,0,0,0,0,0,0,0],
+      [3,'O','N','T','O','L','O','G','Y',0,0,0,0,0,0],
+      [0,'N',0,0,0,0,0,0,0,0,0,0,0,0,0],
+      [4,'S','Y','N','E','C','D','O','C','H','E',0,0,0,0],
+      [0,'T',0,0,0,0,0,0,0,0,0,0,0,0,0],
+      [5,'R','E','C','O','N','D','I','T','E',0,0,0,0,0],
+      [0,'U',0,0,0,0,0,0,0,0,0,0,0,0,0],
+      [6,'C','A','T','H','A','R','S','I','S',0,0,0,0,0],
+      [0,'T',0,0,0,0,0,0,0,0,0,0,0,0,0],
+    ],
+    across:[
+      {n:1,clue:'Ancient Greek: a system or body of knowledge (Foucault\'s usage)',ans:'EPISTEME'},
+      {n:2,clue:'In calculus: the instantaneous rate of change of a function',ans:'DERIVATIVE'},
+      {n:3,clue:'The branch of metaphysics dealing with the nature of existence',ans:'ONTOLOGY'},
+      {n:4,clue:'A figure of speech using a part to represent the whole',ans:'SYNECDOCHE'},
+      {n:5,clue:'Not known by many people; obscure and esoteric',ans:'RECONDITE'},
+      {n:6,clue:'Aristotle\'s term: the emotional release felt at the end of a tragedy',ans:'CATHARSIS'},
+    ],
+    down:[
+      {n:1,clue:'A construct or representation; Baudrillard\'s key concept (plural)',ans:'EDICT'},
+    ]
+  }
+};
+
+// WORD BRIDGE — 5 levels
+const BRIDGE = {
+  0:[
+    {start:'CAT',end:'DOG',bridges:['PET','FUR','PAW','TAIL','FLY'],correct:['PET','FUR','PAW','TAIL'],wrong:'FLY'},
+    {start:'HOT',end:'ICE',bridges:['COLD','FIRE','WARM','CUBE','RAIN'],correct:['COLD','FIRE','WARM','CUBE'],wrong:'RAIN'},
+    {start:'DAY',end:'NIGHT',bridges:['LIGHT','DARK','SUN','MOON','CLOUD'],correct:['LIGHT','DARK','SUN','MOON'],wrong:'CLOUD'},
+    {start:'OCEAN',end:'FISH',bridges:['WAVE','SWIM','DEEP','SALT','JUMP'],correct:['WAVE','SWIM','DEEP','SALT'],wrong:'JUMP'},
+    {start:'FIRE',end:'WATER',bridges:['HOT','COLD','HOSE','FLAME','GRASS'],correct:['HOT','COLD','HOSE','FLAME'],wrong:'GRASS'},
+  ],
+  1:[
+    {start:'BOOK',end:'SEA',bridges:['WORM','OCEAN','HORSE','SHELL','TREE'],correct:['WORM','OCEAN','HORSE','SHELL'],wrong:'TREE'},
+    {start:'FIRE',end:'WORK',bridges:['PLACE','SHOP','LIGHT','OUT','LAKE'],correct:['PLACE','SHOP','LIGHT','OUT'],wrong:'LAKE'},
+    {start:'STAR',end:'FISH',bridges:['LIGHT','BRIGHT','SWIM','DEEP','PLANET'],correct:['LIGHT','BRIGHT','SWIM','DEEP'],wrong:'PLANET'},
+    {start:'BLACK',end:'BIRD',bridges:['CROW','SMITH','BOARD','SONG','RIVER'],correct:['CROW','SMITH','BOARD','SONG'],wrong:'RIVER'},
+    {start:'WIND',end:'MILL',bridges:['POWER','BLOW','FARM','STONE','TABLE'],correct:['POWER','BLOW','FARM','STONE'],wrong:'TABLE'},
+  ],
+  2:[
+    {start:'MIND',end:'FIELD',bridges:['SET','MINE','BLOW','OPEN','WATER'],correct:['SET','MINE','BLOW','OPEN'],wrong:'WATER'},
+    {start:'LIGHT',end:'HOUSE',bridges:['SPEED','WAVE','HOLD','BRIGHT','SHIP'],correct:['SPEED','WAVE','HOLD','BRIGHT'],wrong:'SHIP'},
+    {start:'BLOOD',end:'STREAM',bridges:['BANK','LINE','SPORT','SHED','LAKE'],correct:['BANK','LINE','SPORT','SHED'],wrong:'LAKE'},
+    {start:'COLD',end:'FRONT',bridges:['WAR','STONE','BLOOD','WEATHER','RIVER'],correct:['WAR','STONE','BLOOD','WEATHER'],wrong:'RIVER'},
+    {start:'DARK',end:'HORSE',bridges:['MATTER','ROOM','KNIGHT','RACE','CLOUD'],correct:['MATTER','ROOM','KNIGHT','RACE'],wrong:'CLOUD'},
+  ],
+  3:[
+    {start:'PHANTOM',end:'LOGIC',bridges:['LIMB','OPERA','DEDUCTIVE','FUZZY','CLOUD'],correct:['LIMB','OPERA','DEDUCTIVE','FUZZY'],wrong:'CLOUD'},
+    {start:'QUANTUM',end:'FIELD',bridges:['LEAP','THEORY','FORCE','GRAVITY','OCEAN'],correct:['LEAP','THEORY','FORCE','GRAVITY'],wrong:'OCEAN'},
+    {start:'BINARY',end:'CODE',bridges:['STAR','TREE','MORSE','GENETIC','MOUNTAIN'],correct:['STAR','TREE','MORSE','GENETIC'],wrong:'MOUNTAIN'},
+    {start:'SOCIAL',end:'CONTRACT',bridges:['MEDIA','CAPITAL','ROUSSEAU','BRIDGE','RIVER'],correct:['MEDIA','CAPITAL','ROUSSEAU','BRIDGE'],wrong:'RIVER'},
+    {start:'CRITICAL',end:'THEORY',bridges:['THINKING','MASS','GAME','RACE','MUSIC'],correct:['THINKING','MASS','GAME','RACE'],wrong:'MUSIC'},
+  ],
+  4:[
+    {start:'DIALECTICAL',end:'SYNTHESIS',bridges:['MATERIALISM','HEGEL','MARX','THESIS','RIVER'],correct:['MATERIALISM','HEGEL','MARX','THESIS'],wrong:'RIVER'},
+    {start:'WAVE',end:'PARTICLE',bridges:['FUNCTION','DUALITY','QUANTUM','LIGHT','OCEAN'],correct:['FUNCTION','DUALITY','QUANTUM','LIGHT'],wrong:'OCEAN'},
+    {start:'POSTMODERN',end:'NARRATIVE',bridges:['METAFICTION','IRONY','BRICOLAGE','INTERTEXTUALITY','WEATHER'],correct:['METAFICTION','IRONY','BRICOLAGE','INTERTEXTUALITY'],wrong:'WEATHER'},
+    {start:'INTEGRAL',end:'LIMIT',bridges:['CALCULUS','RIEMANN','IMPROPER','DEFINITE','RIVER'],correct:['CALCULUS','RIEMANN','IMPROPER','DEFINITE'],wrong:'RIVER'},
+    {start:'GENE',end:'EXPRESSION',bridges:['REGULATION','TRANSCRIPTION','PROTEIN','EPIGENETIC','CLOUD'],correct:['REGULATION','TRANSCRIPTION','PROTEIN','EPIGENETIC'],wrong:'CLOUD'},
+  ]
+};
+
+// ══════════════════════════════════════════════════
+// GAMES CATALOGUE
+// ══════════════════════════════════════════════════
+const GAMES=[
+  {id:'vocab',icon:'📖',title:'Vocabulary Blitz',desc:'Match words to definitions. 5 levels from everyday words to expert vocabulary.',tags:['vocabulary','critical'],color:'cb',launch:(lvl=0)=>launchVocab(lvl)},
+  {id:'pyramid',icon:'🔺',title:'Word Pyramid',desc:'Build down adding one letter each row. 5 levels from short to complex words.',tags:['vocabulary','spelling'],color:'cy',launch:(lvl=0)=>launchPyramid(lvl)},
+  {id:'scramble',icon:'🔀',title:'Word Scramble',desc:'Unscramble jumbled letters. Click tiles to build your answer across 5 levels.',tags:['spelling','vocabulary'],color:'cg',launch:(lvl=0)=>launchScramble(lvl)},
+  {id:'odd',icon:'🎯',title:'Odd One Out',desc:'Find which word doesn\'t belong. Answer position is randomized — no pattern!',tags:['critical','vocabulary'],color:'cr',launch:(lvl=0)=>launchOdd(lvl)},
+  {id:'analogy',icon:'⚡',title:'Analogy Quest',desc:'"A is to B as C is to ___" — sharpen logical thinking across 5 difficulty tiers.',tags:['critical','vocabulary'],color:'cp',launch:(lvl=0)=>launchAnalogy(lvl)},
+  {id:'lateral',icon:'🌀',title:'Lateral Thinking',desc:'A mysterious situation. Ask yes/no questions to unravel the hidden truth.',tags:['lateral','critical'],color:'cp',launch:(lvl=0)=>launchLateral(lvl)},
+  {id:'bridge',icon:'🔗',title:'Word Bridge',desc:'Find 4 connecting words between two concepts — with one deliberate decoy!',tags:['vocabulary','critical','lateral'],color:'cr',launch:(lvl=0)=>launchBridge(lvl)},
+  {id:'crossword',icon:'🔲',title:'Crossword Puzzle',desc:'English, Science & Math crosswords. 5 levels from basic to expert curriculum.',tags:['crossword','vocabulary','critical'],color:'cb',launch:(lvl=0)=>launchCrossword(lvl)},
+];
+
+// ══════════════════════════════════════════════════
+// GAME STATE
+// ══════════════════════════════════════════════════
+let currentGameId=null, currentGameReplay=null;
+const completedLevels={}; // {gameId: Set of completed level indices}
+function getCompleted(gid){if(!completedLevels[gid])completedLevels[gid]=new Set();return completedLevels[gid];}
+
+window.switchLevel=function(gid,lvl){
+  const g=GAMES.find(x=>x.id===gid);if(g)g.launch(lvl);
+};
+window.advGrade=function(ng,gname){
+  $('gradeSelect').value=ng;updateGrade();
+  const g=GAMES.find(x=>x.title===gname);if(g)g.launch(0);
+};
+
+// ══════════════════════════════════════════════════
+// RENDER & MODAL
+// ══════════════════════════════════════════════════
+function renderGames(){
+  const d=gd(CG);
+  const filtered=GAMES.filter(g=>CF==='all'||g.tags.includes(CF));
+  $('gamesGrid').innerHTML=filtered.map(g=>{
+    const dots=Array.from({length:5},(_,i)=>`<div class="ldot ${i<d?'on':''}"></div>`).join('');
+    const tags=g.tags.map(t=>{const cls={vocabulary:'tv',critical:'tc',lateral:'tl',spelling:'ts',crossword:'tv'}[t]||'tv';const lbl={vocabulary:'Vocab',critical:'Critical',lateral:'Lateral',spelling:'Spelling',crossword:'Crossword'}[t]||t;return `<span class="tag ${cls}">${lbl}</span>`;}).join('');
+    const done=getCompleted(g.id);
+    const doneStr=done.size>0?`<span style="font-size:10px;color:var(--grn);font-weight:800;margin-left:6px">✓ ${done.size}/5</span>`:'';
+    return `<div class="card ${g.color}" onclick="openGame('${g.id}')">
+      <div class="ctop"><div class="cicon">${g.icon}</div><div class="ctags">${tags}</div></div>
+      <div class="ctitle">${g.title}${doneStr}</div>
+      <div class="cdesc">${g.desc}</div>
+      <div class="cfoot"><div class="ldots"><span>Diff</span>${dots}</div><button class="pbtn">▶ Play</button></div>
+    </div>`;
+  }).join('');
+}
+function updateGrade(){CG=$('gradeSelect').value;$('gradeBadge').textContent=`📚 ${GLBL[CG]||'Grade '+CG} — ${DL[gd(CG)]}`;renderGames();}
+function filt(t,el){CF=t;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');renderGames();}
+function openGame(id){
+  const g=GAMES.find(x=>x.id===id);if(!g)return;
+  currentGameId=id;
+  $('micon').textContent=g.icon;$('mtitle').textContent=g.title;
+  $('msub').textContent=`${GLBL[CG]||'Grade '+CG} · ${DL[gd(CG)]}`;
+  g.launch(0);
+  $('ov').classList.add('on');
+}
+function closeMod(e){if(e.target===$('ov'))closeMod2();}
+function closeMod2(){$('ov').classList.remove('on');}
+function setBody(h){$('mbody').innerHTML=h;}
+
+// ══════════════════════════════════════════════════
+// 1. VOCABULARY BLITZ
+// ══════════════════════════════════════════════════
+function launchVocab(lvl=0){
+  currentGameReplay=()=>launchVocab(lvl);
+  const done=getCompleted('vocab');
+  const pool=freshPick(VOCAB[lvl]||VOCAB[0],'vocab_'+lvl,8);
+  let idx=0,correct=0,streak=0,maxStreak=0,answered=false;
+  function render(){
+    if(idx>=pool.length){
+      done.add(lvl);addXP(correct*30);renderGames();
+      setBody(statsHtml(correct,pool.length,maxStreak)+levelCompleteHtml('Vocabulary Blitz',correct*30,lvl,'launchVocab','launchVocab'));return;
+    }
+    const q=pool[idx];answered=false;
+    // Shuffle choices but track correct answer
+    const shuffled=shuffle(q.c.map((c,i)=>({c,correct:i===q.a})));
+    const newAns=shuffled.findIndex(x=>x.correct);
+    setBody(`${levelTabsHtml(lvl,done,'vocab')}${pbHtml(idx,pool.length,`Q${idx+1}`)}${ljHtml()}
+      <div style="text-align:center;margin:18px 0 6px">
+        <div style="font-family:'Space Mono',monospace;font-size:30px;font-weight:700;color:var(--yel);letter-spacing:4px">${q.w}</div>
+        <div style="color:var(--mu);font-size:12px;margin-top:7px;font-weight:700">What does this word mean?</div>
+      </div>
+      <div class="choices">${shuffled.map((x,i)=>`<button class="choice" id="vc-${i}" onclick="vcPick(${i},${newAns})">${x.c}</button>`).join('')}</div>
+      <div class="res" id="vr"></div>`);
+  }
+  window.vcPick=function(i,ans){
+    if(answered)return;answered=true;
+    const res=$('vr');
+    document.querySelectorAll('.choice').forEach(b=>b.style.pointerEvents='none');
+    document.getElementById(`vc-${ans}`).classList.add('ck');
+    if(i===ans){correct++;streak++;if(streak>maxStreak)maxStreak=streak;res.className='res on ok';res.textContent='✅ Correct!';}
+    else{streak=0;document.getElementById(`vc-${i}`).classList.add('cw');res.className='res on bad';res.textContent=`❌ Wrong — correct answer is highlighted.`;}
+    idx++;setTimeout(render,1400);
+  };
+  render();
+}
+
+// ══════════════════════════════════════════════════
+// 2. WORD PYRAMID
+// ══════════════════════════════════════════════════
+function launchPyramid(lvl=0){
+  currentGameReplay=()=>launchPyramid(lvl);
+  const done=getCompleted('pyramid');
+  const pool=PYRAMID[lvl]||PYRAMID[0];
+  const puzzle=rnd(pool);
+  const words=[...puzzle.words];
+  const clues=[...puzzle.clues];
+  let solved=1;
+  function render(){
+    let html=`${levelTabsHtml(lvl,done,'pyramid')}${pbHtml(solved,words.length,'Rows solved')}${ljHtml()}<div class="pyrarea">`;
+    for(let i=0;i<words.length;i++){
+      const gv=i<solved;
+      const clueStyle=gv?'color:var(--blu);font-weight:800;font-size:10px;text-transform:uppercase;':'color:var(--yel);font-weight:700;font-size:11px;font-style:italic;';
+      const clueIcon=gv?'🔵':'💡';
+      html+=`<div class="prowwrap">
+        <div class="rclue" style="${clueStyle}">${clueIcon} ${clues[i]}</div>
+        <div class="prow">${Array.from({length:words[i].length},(_,j)=>`<div class="pcell ${gv?'gv':'ht'}" id="pc-${i}-${j}">${gv?words[i][j].toUpperCase():''}</div>`).join('')}</div>
+      </div>`;
+    }
+    html+=`</div>`;
+    if(solved<words.length){
+      html+=`<input class="ginput" id="pi" type="text" maxlength="${words[solved].length}" placeholder="${words[solved].length}-letter word using all letters above + 1 more…" oninput="pyIn(this)" onkeydown="if(event.key==='Enter')pyCheck()"/>
+      <div class="res" id="pr"></div>
+      <div class="row"><button class="btn bp" onclick="pyCheck()">✓ Check</button><button class="btn bg" onclick="pyHint()">💡 Hint</button></div>`;
+    } else {
+      done.add(lvl);addXP(words.length*25);renderGames();
+      html+=statsHtml(words.length,words.length,words.length)+levelCompleteHtml('Word Pyramid',words.length*25,lvl,'launchPyramid','launchPyramid');
+    }
+    setBody(html);
+    const inp=$('pi');if(inp)inp.focus();
+  }
+  window.pyIn=function(el){const v=el.value.toUpperCase().replace(/[^A-Z]/g,'');el.value=v;for(let j=0;j<words[solved].length;j++){const c=document.getElementById(`pc-${solved}-${j}`);if(c)c.textContent=v[j]||'';}};
+  window.pyCheck=function(){
+    const inp=$('pi');if(!inp)return;const v=inp.value.toUpperCase();const target=words[solved].toUpperCase();const res=$('pr');
+    if(v.length!==target.length){res.className='res on bad';res.textContent=`❌ Need ${target.length} letters!`;return;}
+    const prev=words[solved-1].toUpperCase();const arr=v.split('');let valid=true;
+    for(const ch of prev){const i=arr.indexOf(ch);if(i===-1){valid=false;break;}arr.splice(i,1);}
+    if(!valid){res.className='res on bad';res.textContent=`❌ Must contain ALL letters from "${prev}" plus one new letter!`;return;}
+    if(v===target){res.className='res on ok';res.textContent=`✅ "${v}" — ${clues[solved]}`;} 
+    else{res.className='res on info';res.textContent=`🟡 Valid! Accepted: "${v}" (target: "${target}")`; words[solved]=v.toLowerCase();}
+    solved++;setTimeout(render,700);
+  };
+  window.pyHint=function(){const inp=$('pi');if(!inp)return;const t=words[solved].toUpperCase();const c=inp.value.toUpperCase();for(let i=0;i<t.length;i++){if(!c[i]||c[i]!==t[i]){inp.value=t.substring(0,i+1);pyIn(inp);break;}}};
+  render();
+}
+
+// ══════════════════════════════════════════════════
+// 3. WORD SCRAMBLE
+// ══════════════════════════════════════════════════
+function launchScramble(lvl=0){
+  currentGameReplay=()=>launchScramble(lvl);
+  const done=getCompleted('scramble');
+  const pool=freshPick(SCRAMBLE[lvl]||SCRAMBLE[0],'scramble_'+lvl,8);
+  let idx=0,correct=0;
+  function doScramble(word){let a=word.split('');for(let i=a.length-1;i>0;i--){const j=0|Math.random()*(i+1);[a[i],a[j]]=[a[j],a[i]];}if(a.join('')===word&&word.length>1)return doScramble(word);return a;}
+  function render(){
+    if(idx>=pool.length){
+      done.add(lvl);addXP(correct*20);renderGames();
+      setBody(statsHtml(correct,pool.length,correct)+levelCompleteHtml('Word Scramble',correct*20,lvl,'launchScramble','launchScramble'));return;
+    }
+    const item=pool[idx];const scrambled=doScramble(item.w);
+    let placed=Array(scrambled.length).fill(false);let answer=Array(item.w.length).fill('');
+    function draw(){
+      const tH=scrambled.map((l,i)=>`<div class="abox ${placed[i]?'d':''}" id="st-${i}" onclick="stClick(${i})">${placed[i]?'':l}</div>`).join('');
+      const aH=answer.map((l,i)=>`<div class="abox ${l?'f':''}" id="sa-${i}" onclick="saClick(${i})">${l}</div>`).join('');
+      setBody(`${levelTabsHtml(lvl,done,'scramble')}${pbHtml(idx,pool.length,'Word')}${ljHtml()}
+        <div style="text-align:center;margin:6px 0 3px;color:var(--mu);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px">Scrambled Letters — Click to arrange</div>
+        <div class="aboxes">${tH}</div>
+        <div style="text-align:center;margin:3px 0 3px;color:var(--mu);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px">Your Answer — Click to remove</div>
+        <div class="aboxes">${aH}</div>
+        <div class="cluebox on">💡 ${item.h} · <em>${item.cat}</em></div>
+        <div class="res" id="sr"></div>
+        <div class="row"><button class="btn bs" onclick="scCheck()">✓ Check</button><button class="btn bg" onclick="scClear()">✕ Clear</button></div>`);
+    }
+    window.stClick=function(i){if(placed[i])return;const s=answer.indexOf('');if(s===-1)return;answer[s]=scrambled[i];placed[i]=true;draw();};
+    window.saClick=function(i){if(!answer[i])return;const l=answer[i];answer[i]='';for(let j=0;j<scrambled.length;j++){if(placed[j]&&scrambled[j]===l){placed[j]=false;break;}}draw();};
+    window.scClear=function(){answer=Array(item.w.length).fill('');placed=Array(scrambled.length).fill(false);draw();};
+    window.scCheck=function(){
+      const formed=answer.join('');const res=$('sr');
+      if(formed.length<item.w.length){res.className='res on bad';res.textContent='❌ Fill all slots first!';return;}
+      if(formed===item.w){res.className='res on ok';res.textContent=`✅ "${item.w}" — ${item.h}`;correct++;idx++;setTimeout(render,1200);}
+      else{res.className='res on bad';res.textContent=`❌ "${formed}" — try again!`;}
+    };
+    draw();
+  }
+  render();
+}
+
+// ══════════════════════════════════════════════════
+// 4. ODD ONE OUT (shuffled positions, no repetition)
+// ══════════════════════════════════════════════════
+function launchOdd(lvl=0){
+  currentGameReplay=()=>launchOdd(lvl);
+  const done=getCompleted('odd');
+  const allQ=ODD[lvl]||ODD[0];
+  // freshPick handles no-repetition; then shuffle word positions
+  const raw=freshPick(allQ,'odd_'+lvl,8);
+  const pool=raw.map(q=>{
+    const oddWord=q.ws[q.o];
+    const sw=shuffle([...q.ws]);
+    return {ws:sw,o:sw.indexOf(oddWord),r:q.r};
+  });
+  let idx=0,correct=0,streak=0,maxStreak=0;
+  const LABELS=['A','B','C','D'];
+  function render(){
+    if(idx>=pool.length){
+      done.add(lvl);addXP(correct*30);renderGames();
+      setBody(statsHtml(correct,pool.length,maxStreak)+levelCompleteHtml('Odd One Out',correct*30,lvl,'launchOdd','launchOdd'));return;
+    }
+    const q=pool[idx];
+    const sk=streak>=2?`<span style="background:rgba(255,107,107,.15);color:var(--red);border-radius:20px;padding:2px 9px;font-size:11px;font-weight:800">🔥 ${streak} streak</span>`:'';
+    setBody(`${levelTabsHtml(lvl,done,'odd')}
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px">
+        <div class="pb-lbl">Q${idx+1}/${pool.length}</div>${sk}
+      </div>
+      <div class="pb"><div class="pbf" style="width:${Math.round(idx/pool.length*100)}%"></div></div>
+      ${ljHtml()}
+      <div style="text-align:center;margin:14px 0 10px;font-size:12px;color:var(--mu);font-weight:800;text-transform:uppercase;letter-spacing:.5px">🎯 Which word does NOT belong?</div>
+      <div class="choices">${q.ws.map((w,i)=>`<button class="choice odd-c" id="oc-${i}" onclick="oPick(${i},${q.o},'${q.r.replace(/'/g,"\\'")}')">
+        <span style="flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--br);display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-right:8px">${LABELS[i]}</span>
+        <span style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700">${w}</span>
+      </button>`).join('')}</div>
+      <div class="res" id="or"></div>`);
+  }
+  window.oPick=function(i,odd,reason){
+    const res=$('or');
+    document.querySelectorAll('.odd-c').forEach(b=>b.style.pointerEvents='none');
+    document.getElementById(`oc-${odd}`).classList.add('ck');
+    if(i===odd){correct++;streak++;if(streak>maxStreak)maxStreak=streak;res.className='res on ok';res.innerHTML=`✅ <strong>${pool[idx].ws[odd]}</strong> is the odd one out — ${reason}`;}
+    else{streak=0;document.getElementById(`oc-${i}`).classList.add('cw');res.className='res on bad';res.innerHTML=`❌ It was <strong>${pool[idx].ws[odd]}</strong> — ${reason}`;}
+    idx++;setTimeout(render,1800);
+  };
+  render();
+}
+
+// ══════════════════════════════════════════════════
+// 5. ANALOGY QUEST
+// ══════════════════════════════════════════════════
+function launchAnalogy(lvl=0){
+  currentGameReplay=()=>launchAnalogy(lvl);
+  const done=getCompleted('analogy');
+  const pool=freshPick(ANALOGY[lvl]||ANALOGY[0],'analogy_'+lvl,8);
+  let idx=0,correct=0,streak=0,maxStreak=0;
+  function render(){
+    if(idx>=pool.length){
+      done.add(lvl);addXP(correct*35);renderGames();
+      setBody(statsHtml(correct,pool.length,maxStreak)+levelCompleteHtml('Analogy Quest',correct*35,lvl,'launchAnalogy','launchAnalogy'));return;
+    }
+    const q=pool[idx];
+    // Shuffle choices
+    const shuffled=shuffle(q.c.map((c,i)=>({c,correct:i===q.a})));
+    const newAns=shuffled.findIndex(x=>x.correct);
+    setBody(`${levelTabsHtml(lvl,done,'analogy')}${pbHtml(idx,pool.length,'Q')}${ljHtml()}
+      <div style="background:var(--s2);border:1px solid var(--br);border-radius:9px;padding:16px;margin:14px 0;text-align:center">
+        <div style="font-size:16px;font-weight:800;line-height:1.7">${q.q}</div>
+      </div>
+      <div class="choices">${shuffled.map((x,i)=>`<button class="choice" id="ac-${i}" onclick="aPick(${i},${newAns},'${q.e.replace(/'/g,"\\'")}')">${x.c}</button>`).join('')}</div>
+      <div class="res" id="ar"></div>`);
+  }
+  window.aPick=function(i,ans,exp){
+    const res=$('ar');document.querySelectorAll('.choice').forEach(b=>b.style.pointerEvents='none');
+    document.getElementById(`ac-${ans}`).classList.add('ck');
+    if(i===ans){correct++;streak++;if(streak>maxStreak)maxStreak=streak;res.className='res on ok';res.innerHTML=`✅ ${exp}`;}
+    else{streak=0;document.getElementById(`ac-${i}`).classList.add('cw');res.className='res on bad';res.innerHTML=`❌ ${exp}`;}
+    idx++;setTimeout(render,1600);
+  };
+  render();
+}
+
+// ══════════════════════════════════════════════════
+// 6. LATERAL THINKING
+// ══════════════════════════════════════════════════
+function launchLateral(lvl=0){
+  currentGameReplay=()=>launchLateral(lvl);
+  const done=getCompleted('lateral');
+  const allQ=LATERAL[lvl]||LATERAL[0];
+  const puzzle=rnd(allQ);
+  let questions=[],revealed=false;
+  function render(){
+    const qlog=questions.map(q=>`<div class="qe"><div class="qt">${q.text}</div><div class="qb ${q.a}">${q.a==='y'?'✓ YES':q.a==='n'?'✗ NO':'~ IRR'}</div></div>`).join('');
+    setBody(`${levelTabsHtml(lvl,done,'lateral')}${ljHtml()}
+      <div class="situ"><strong>🌀 ${puzzle.t}</strong><br><br>${puzzle.s}</div>
+      <div style="font-size:11px;color:var(--mu);font-weight:800;margin:10px 0 5px">Ask yes/no questions to figure out what really happened:</div>
+      <div class="row"><input class="ginput" id="li" type="text" placeholder="Type your yes/no question…" style="font-size:13px;text-transform:none;letter-spacing:0;font-family:'Nunito',sans-serif" onkeydown="if(event.key==='Enter')lAsk()"/></div>
+      ${questions.length?`<div class="qlog">${qlog}</div>`:''}
+      ${revealed?`
+        <div class="cluebox on"><strong>🔍 Solution:</strong> ${puzzle.sol}</div>
+        <div class="row">
+          <button class="btn bw" onclick="launchLateral(${lvl})">🔄 New Puzzle</button>
+          ${lvl<4?`<button class="btn bs" onclick="launchLateral(${lvl+1})">Next Level →</button>`:''}
+        </div>`:`
+        <div class="row">
+          <button class="btn bp" onclick="lAsk()">❓ Ask</button>
+          <button class="btn bd" onclick="lReveal(${lvl})">💡 Reveal Solution</button>
+        </div>`}`);
+    const inp=$('li');if(inp)inp.focus();
+  }
+  window.lAsk=function(){
+    const inp=$('li');if(!inp||!inp.value.trim())return;
+    const q=inp.value.trim(),ql=q.toLowerCase();
+    const hasY=puzzle.y.some(k=>ql.includes(k));
+    const hasN=puzzle.n.some(k=>ql.includes(k));
+    const a=hasY&&!hasN?'y':hasN&&!hasY?'n':'i';
+    questions.push({text:q,a});inp.value='';render();
+  };
+  window.lReveal=function(l){revealed=true;getCompleted('lateral').add(l);addXP(20);renderGames();render();};
+  render();
+}
+
+// ══════════════════════════════════════════════════
+// 7. WORD BRIDGE
+// ══════════════════════════════════════════════════
+function launchBridge(lvl=0){
+  currentGameReplay=()=>launchBridge(lvl);
+  const done=getCompleted('bridge');
+  const pool=BRIDGE[lvl]||BRIDGE[0];
+  const puzzle=rnd(pool);
+  let selected=[],submitted=false;
+  function render(){
+    const opts=shuffle([...puzzle.bridges]);
+    setBody(`${levelTabsHtml(lvl,done,'bridge')}${ljHtml()}
+      <div style="text-align:center;margin-bottom:14px;font-size:12px;color:var(--mu);font-weight:700">Find 4 words that connect both concepts — one is a deliberate decoy!</div>
+      <div class="wchain">
+        <div class="cword s">${puzzle.start}</div><div style="color:var(--mu)">→</div>
+        ${Array(4).fill(0).map((_,i)=>`<div class="cword" style="min-width:52px;text-align:center">${selected[i]||'?'}</div>`).join('')}
+        <div style="color:var(--mu)">→</div><div class="cword e">${puzzle.end}</div>
+      </div>
+      <div class="wopts">${opts.map(w=>`<button class="wopt ${selected.includes(w)?'sel':''}" onclick="bToggle('${w}')">${w}</button>`).join('')}</div>
+      <div class="res" id="br"></div>
+      ${!submitted?`<div class="row"><button class="btn bp" onclick="bCheck(${lvl})">✓ Check</button><button class="btn bg" onclick="bClear()">✕ Clear</button></div>`
+      :`<div class="row"><button class="btn bw" onclick="launchBridge(${lvl})">🔄 New Puzzle</button>${lvl<4?`<button class="btn bs" onclick="launchBridge(${lvl+1})">Next Level →</button>`:''}</div>`}`);
+  }
+  window.bToggle=function(w){if(submitted)return;const i=selected.indexOf(w);i!==-1?selected.splice(i,1):selected.length<4&&selected.push(w);render();};
+  window.bClear=function(){selected=[];render();};
+  window.bCheck=function(l){
+    const res=$('br');
+    if(selected.length<4){res.className='res on bad';res.textContent='❌ Select exactly 4 bridge words!';return;}
+    if(!selected.includes(puzzle.wrong)){
+      res.className='res on ok';res.textContent=`✅ Excellent! You correctly avoided the decoy "${puzzle.wrong}"!`;
+      addXP(50);getCompleted('bridge').add(l);submitted=true;renderGames();
+    } else {
+      res.className='res on bad';res.textContent=`❌ One of your choices is the decoy! Think carefully — which word doesn't truly connect both?`;
+    }
+    render();
+  };
+  render();
+}
+
+// ══════════════════════════════════════════════════
+// 8. CROSSWORD PUZZLE
+// ══════════════════════════════════════════════════
+function launchCrossword(lvl=0){
+  currentGameReplay=()=>launchCrossword(lvl);
+  const done=getCompleted('crossword');
+  const cw=CROSSWORDS[lvl]||CROSSWORDS[0];
+
+  // Build a proper playable crossword from structured data
+  // We'll render a simulated grid using clues and blank cells
+  let userAnswers={}; // key: "row-col", value: char
+  let checkedCells={}; // key: "row-col", value: 'ok'|'bad'
+  let activeClue=null;
+
+  // Pre-build answer map from grid definition
+  // Since building a true crossword grid renderer is complex, we'll use a word-based approach
+  // with clue inputs for each word
+  const allClues=[...cw.across.map(c=>({...c,dir:'across'})),...cw.down.map(c=>({...c,dir:'down'}))];
+  let clueAnswers={}; // {n_dir: userInput}
+  allClues.forEach(c=>{clueAnswers[`${c.n}_${c.dir}`]='';});
+
+  function render(){
+    const acrossHtml=cw.across.map(c=>`
+      <div class="cw-clue-item ${activeClue===c.n+'_across'?'hi':''}" onclick="setActive(${c.n},'across')">
+        <strong>${c.n}.</strong> ${c.clue}
+        <div style="margin-top:4px"><input type="text" id="cw-inp-${c.n}-across" maxlength="${c.ans.length}"
+          value="${clueAnswers[c.n+'_across']||''}"
+          placeholder="${'_'.repeat(c.ans.length)}"
+          style="background:var(--s2);border:1px solid var(--br);border-radius:5px;color:${checkedCells[c.n+'_across']==='ok'?'var(--grn)':checkedCells[c.n+'_across']==='bad'?'var(--red)':'var(--tx)'};font-family:'Space Mono',monospace;font-size:12px;font-weight:700;padding:4px 8px;outline:none;width:100%;text-transform:uppercase;"
+          oninput="cwInput(${c.n},'across',this)" onkeydown="if(event.key==='Enter')cwCheck()" /></div>
+      </div>`).join('');
+    const downHtml=cw.down.map(c=>`
+      <div class="cw-clue-item ${activeClue===c.n+'_down'?'hi':''}" onclick="setActive(${c.n},'down')">
+        <strong>${c.n}.</strong> ${c.clue}
+        <div style="margin-top:4px"><input type="text" id="cw-inp-${c.n}-down" maxlength="${c.ans.length}"
+          value="${clueAnswers[c.n+'_down']||''}"
+          placeholder="${'_'.repeat(c.ans.length)}"
+          style="background:var(--s2);border:1px solid var(--br);border-radius:5px;color:${checkedCells[c.n+'_down']==='ok'?'var(--grn)':checkedCells[c.n+'_down']==='bad'?'var(--red)':'var(--tx)'};font-family:'Space Mono',monospace;font-size:12px;font-weight:700;padding:4px 8px;outline:none;width:100%;text-transform:uppercase;"
+          oninput="cwInput(${c.n},'down',this)" onkeydown="if(event.key==='Enter')cwCheck()" /></div>
+      </div>`).join('');
+
+    const solved=allClues.filter(c=>checkedCells[`${c.n}_${c.dir}`]==='ok').length;
+
+    setBody(`${levelTabsHtml(lvl,done,'crossword')}${pbHtml(solved,allClues.length,'Clues solved')}${ljHtml()}
+      <div style="text-align:center;margin-bottom:8px">
+        <div style="font-family:'Fredoka One',cursive;font-size:16px;color:var(--yel)">${cw.title}</div>
+        <div style="font-size:11px;color:var(--mu);margin-top:3px">Fill in each answer using the clues below. ${solved}/${allClues.length} solved.</div>
+      </div>
+      <div class="cw-clues">
+        <div class="cw-dir"><h4>⟶ Across</h4>${acrossHtml}</div>
+        <div class="cw-dir"><h4>⟵ Down</h4>${downHtml}</div>
+      </div>
+      <div class="res" id="cwr"></div>
+      <div class="row">
+        <button class="btn bp" onclick="cwCheck()">✓ Check All</button>
+        <button class="btn bg" onclick="cwRevealOne()">💡 Reveal One</button>
+        <button class="btn bg" onclick="launchCrossword(${lvl})">🔄 Reset</button>
+      </div>`);
+  }
+  window.setActive=function(n,dir){activeClue=n+'_'+dir;render();const inp=document.getElementById(`cw-inp-${n}-${dir}`);if(inp)inp.focus();};
+  window.cwInput=function(n,dir,el){
+    const v=el.value.toUpperCase().replace(/[^A-Z]/g,'');
+    el.value=v;clueAnswers[n+'_'+dir]=v;
+    delete checkedCells[n+'_'+dir];
+  };
+  window.cwCheck=function(){
+    allClues.forEach(c=>{
+      const k=`${c.n}_${c.dir}`;
+      const val=clueAnswers[k]||'';
+      if(val.length===c.ans.length){checkedCells[k]=val===c.ans?'ok':'bad';}
+    });
+    const ok=allClues.filter(c=>checkedCells[`${c.n}_${c.dir}`]==='ok').length;
+    const res=$('cwr');
+    if(ok===allClues.length){
+      done.add(lvl);addXP(allClues.length*15);renderGames();
+      setBody(statsHtml(ok,allClues.length,ok)+levelCompleteHtml('Crossword Puzzle',allClues.length*15,lvl,'launchCrossword','launchCrossword'));
+    } else {
+      res.className='res on info';res.textContent=`${ok}/${allClues.length} correct — keep going!`;
+      render();
+    }
+  };
+  window.cwRevealOne=function(){
+    const unsolved=allClues.filter(c=>checkedCells[`${c.n}_${c.dir}`]!=='ok');
+    if(unsolved.length===0)return;
+    const c=unsolved[0];
+    clueAnswers[`${c.n}_${c.dir}`]=c.ans;
+    checkedCells[`${c.n}_${c.dir}`]='ok';
+    render();
+  };
+  render();
+}
+
+// ══════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════
+updateGrade();
+</script>
+</body>
+</html>
